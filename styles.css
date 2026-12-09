@@ -1735,11 +1735,10 @@ button {
 }
 
 .footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.05fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 32px;
 }
 
 .footer-tagline {
@@ -1757,8 +1756,49 @@ button {
   color: var(--text-muted);
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-col-list a:hover {
   color: var(--purple);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+
+.footer-col-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.footer-col-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
 }
 
 /* Lightbox Modal */
@@ -2409,6 +2449,34 @@ button {
   font-weight: 700;
 }
 
+.feature-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.feature-toc-list a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.feature-toc-list a:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
 .guide-intro-lead {
   margin-top: 22px;
   max-width: 78ch;
@@ -2487,12 +2555,18 @@ button {
   background: var(--shot-bg);
   border: 1px solid var(--border);
   overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .guide-figure img {
-  width: 100%;
+  display: block;
+  width: auto;
+  max-width: min(100%, 640px);
   height: auto;
   min-height: 48px;
+  margin-inline: auto;
   border-radius: 12px;
   object-fit: contain;
   color: var(--text-muted);
@@ -2502,6 +2576,11 @@ button {
 .guide-figure--hero {
   margin: 0;
   padding: 8px;
+}
+
+.guide-figure--hero img {
+  width: 100%;
+  max-width: 100%;
 }
 
 .guide-kbd {
@@ -2751,8 +2830,26 @@ button {
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+
+@media (max-width: 1020px) {
+  .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tools-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tools-hub-cta {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
 }
 
 .tool-status-badge {
