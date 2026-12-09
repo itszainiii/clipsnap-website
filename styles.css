@@ -453,29 +453,29 @@ button {
 
 /* Hero Section (Ref 01 Inspired) */
 .hero {
-  padding: 52px 0 76px;
+  padding: 28px 0 56px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   align-items: center;
-  gap: 48px;
+  gap: 40px;
 }
 
 .hero-badge-teal {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 16px;
+  padding: 6px 15px;
   border-radius: 999px;
   background: var(--surface);
   border: 1.5px solid rgba(20, 184, 166, 0.55);
   color: var(--teal);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .teal-dot {
@@ -487,10 +487,10 @@ button {
 }
 
 .hero-title {
-  font-size: clamp(1.95rem, 4.4vw, 3.6rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.05rem);
   font-weight: 800;
   line-height: 1.08;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .underline-soft {
@@ -512,22 +512,40 @@ button {
 }
 
 .hero-description {
-  font-size: 1.06rem;
+  font-size: 0.99rem;
+  line-height: 1.58;
   color: var(--text-muted);
-  max-width: 54ch;
-  margin-bottom: 24px;
+  max-width: 58ch;
+  margin-bottom: 12px;
+}
+
+.hero-lead-stack {
+  margin-bottom: 16px;
+}
+
+.hero-lead-stack .hero-description:last-child {
+  margin-bottom: 0;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+.hero-trust-row {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
 }
 
 .hero-check-strip {
   list-style: none;
-  margin: 0 0 22px;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -2789,32 +2807,56 @@ button {
 
 /* Hero Edit Dropzone & Free Tools Hub */
 .hero-dropzone {
-  margin-bottom: 20px;
-  padding: 16px 18px;
+  margin-bottom: 0;
+  padding: 18px 20px;
   border-radius: 18px;
-  background: var(--surface);
-  border: 1.5px dashed var(--border-strong);
-  box-shadow: var(--shadow-sm);
+  background: #ffffff;
+  border: 2px dashed rgba(91, 70, 246, 0.52);
+  box-shadow: 0 18px 42px rgba(34, 28, 92, 0.14), 0 0 0 4px rgba(91, 70, 246, 0.06);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .hero-dropzone {
+  background: var(--surface);
+  border-color: rgba(129, 140, 248, 0.55);
 }
 
 .hero-dropzone:hover,
 .hero-dropzone.is-dragover {
   border-color: var(--purple);
   background: var(--surface-soft);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 22px 48px rgba(91, 70, 246, 0.2), 0 0 0 4px rgba(91, 70, 246, 0.12);
+}
+
+#hero-upload-btn {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--purple-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#hero-upload-btn:hover {
+  background: var(--purple);
+  color: #ffffff;
 }
 
 .hero-dropzone-text {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  max-width: 38ch;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.hero-dropzone-actions {
+  flex-shrink: 0;
 }
 
 .hero-dropzone-text strong {
