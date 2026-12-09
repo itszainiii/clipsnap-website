@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Take a Screenshot on a Chromebook Keyboard: 7 Ways</title>
+  <meta name="description" content="How to take a screenshot on a Chromebook with Ctrl + Show windows and the toolbar. Full, partial and window methods, plus full-page capture.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/" class="is-active">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guide-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Chromebook Screenshot Guide</span>
+        </nav>
+
+        <div class="guide-hero-grid">
+          <div class="guide-hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>Chromebook Screenshot Guide</span>
+            </div>
+
+            <h1 class="guide-hero-title">How to Take a Screenshot on a Chromebook: 7 Easy Ways That Work</h1>
+
+            <p class="hero-description">
+              The quick answer to how to take a screenshot on a chromebook is Ctrl + Show windows: press the two keys together and the whole screen saves to your Downloads folder as a PNG file, with a copy on the clipboard too. Shift + Ctrl + Show windows opens the Screen Capture toolbar for a partial area, one window, or a screen recording, and Power + Volume Down does the same job in tablet mode. This guide shows all seven methods step by step, where each shot goes, and how to fix the problems people hit most. The process feels unnecessarily complicated because ChromeOS hides three methods behind one key, so this guide untangles them one at a time.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="/guides/">
+                <span>All Screenshot Guides</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-hero-media">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">Chromebook Screen Capture Toolbar</span>
+              </div>
+              <figure class="guide-figure guide-figure--hero">
+                <img
+                  src="../assets/chromebook-screen-capture-toolbar.png"
+                  alt="How to take a screenshot on a Chromebook with the Screen Capture toolbar"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-toc-card">
+          <p class="guide-toc-label">Quick jump to built-in methods</p>
+          <ol class="guide-method-list">
+            <li><a class="inline-link" href="#full-screen">Ctrl + Show windows: capture the whole screen</a></li>
+            <li><a class="inline-link" href="#selected-area">Shift + Ctrl + Show windows: capture part of the screen</a></li>
+            <li><a class="inline-link" href="#window">Screen Capture toolbar: capture one window</a></li>
+            <li><a class="inline-link" href="#screenshot-toolbar">Screen Capture toolbar: the hub for every method</a></li>
+            <li><a class="inline-link" href="#no-keyboard">Screenshot on a Chromebook without a keyboard</a></li>
+          </ol>
+          <p class="guide-intro-lead">
+            Taking screenshots on a Chromebook is a daily habit for students, office workers, and support teams, and every method below works on an HP, Dell, Lenovo, Acer, or Asus Chromebook, so this guide covers how to take a screenshot on a chromebook on any Chromebook you own. You need no extra app for the first six methods, and the seventh is a free Chrome extension for the one job no built-in Chromebook method can do: a full scrolling page. Google's own
+            <a
+              class="inline-link"
+              href="https://support.google.com/chromebook/answer/10474268?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Chromebook Help page</a>
+            lists the same shortcuts this guide teaches.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted guide-article-section">
+      <div class="container">
+        <div class="guide-article-wrap">
+          <article class="guide-card">
+            <h2 id="full-screen">Capture the Whole Screen With Ctrl + Show Windows</h2>
+            <p>
+              Press Ctrl + Show windows and the whole screen saves at once. The file lands in your Downloads folder, a small preview appears in the bottom-right corner for a few seconds, and a copy sits on the clipboard ready to paste. Click the preview to open the shot in Gallery, or let it save on its own.
+            </p>
+            <p>
+              This is the one to learn first, because every other method on this page builds on the same habit: press the keys, then find the file in Downloads. Most people learn the full-screen shortcut first, and the keys work the same on every Chromebook with a built-in keyboard.
+            </p>
+            <ol>
+              <li>Press Ctrl + Show windows.</li>
+              <li>Wait for the preview in the bottom-right corner, or let the file save to Downloads.</li>
+              <li>Click the preview to open the screenshot, or paste it with Ctrl + V where you need it.</li>
+            </ol>
+
+            <h3 id="show-windows-key">What Is the Show Windows Key?</h3>
+            <p>
+              The Show windows key shows a rectangle with two lines beside it, and it sits in the top row where F5 would be on another laptop. It is the Chromebook key used in place of a traditional function-row button, and its only job in a screenshot is to tell ChromeOS what to capture. If you press it on its own, it shows all your open windows instead of taking a screenshot, so always hold Ctrl with it for a full-screen capture.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/chromebook-show-windows-key.png"
+                alt="Show windows key on a Chromebook keyboard in the top row"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="selected-area">Capture Part of the Screen With Shift + Ctrl + Show Windows</h2>
+            <p>
+              How to take a screenshot on a chromebook of a cropped area is the question Shift + Ctrl + Show windows answers: press the keys and the screen dims, then drag over the part you want. Release the mouse or trackpad button to take the shot, and it saves to Downloads like a full-screen capture.
+            </p>
+            <p>
+              A partial screenshot is the same as a selected area. This is region capture, and it is the method to use for a chat message, a bug report, or a form field. While you drag, press Esc to cancel the shot, and drag a corner handle to resize the area before you release. The shot saves to Downloads and copies to the clipboard at the same time.
+            </p>
+            <ol>
+              <li>Press Shift + Ctrl + Show windows.</li>
+              <li>Drag over the part of the screen you want.</li>
+              <li>Release the mouse or trackpad button to take the screenshot.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/chromebook-partial-screenshot-drag.png"
+                alt="Dragging to select part of the screen on a Chromebook"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="window">Capture One Window With the Screen Capture Toolbar</h2>
+            <p>
+              A single window needs the toolbar, not a shortcut. This is how to take a screenshot on a chromebook of one app window: open the Screen Capture toolbar, pick the window option, then click the window you want. The capture holds only that window, with no desktop or shelf around it.
+            </p>
+            <p>
+              Some sites list Ctrl + Alt + Show windows as a window shortcut, but Google's own help does not list it, so do not trust it. The toolbar route is the only window method Google documents, and it works on every Chromebook. To capture a menu and its items, open the menu first, then open the toolbar and pick the window option.
+            </p>
+            <ol>
+              <li>Open the Screen Capture toolbar first.</li>
+              <li>Pick the window option in the menu at the bottom.</li>
+              <li>Click the window you want to capture.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/chromebook-window-capture.png"
+                alt="Window capture option in the Screen Capture toolbar on a Chromebook"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="screenshot-toolbar">Use the Screen Capture Toolbar</h2>
+            <p>
+              The Screen Capture toolbar is the one hub for every capture type, and learning how to take a screenshot on a chromebook with it takes one shortcut. Press Shift + Ctrl + Show windows and a toolbar appears at the bottom of the screen, with buttons for the whole screen, a selected area, a window, and recording. The toolbar also holds the settings gear, where you pick where screenshots are saved.
+            </p>
+            <p>
+              The toolbar is the visual alternative to memorizing separate shortcuts. Once you know how to take a screenshot on a chromebook, you can also record a video from the same toolbar, so this is the one place to learn if you only learn one. Open it from the keyboard or from Quick Settings, and the same menu appears every time. Note that the dedicated Screenshot key does not open this menu: pressing it takes a screenshot directly.
+            </p>
+            <ol>
+              <li>Press Shift + Ctrl + Show windows.</li>
+              <li>Pick a capture button: entire screen, selected area, or selected window.</li>
+              <li>Click Capture, or click anywhere on the screen, to take the screenshot.</li>
+            </ol>
+
+            <h3 id="without-screenshot-key">Without a Screenshot Key? Use the Shortcuts Instead</h3>
+            <p>
+              Older Chromebooks have no dedicated Screenshot key, and that is fine: the two shortcuts cover everything the key does. For a full screenshot, press Ctrl + Show windows. To open the toolbar instead, add Shift to the same shortcut.
+            </p>
+            <p>
+              If your keyboard has no Show windows key at all, because it is an external keyboard, press Ctrl + F5 for a full screenshot or Ctrl + Shift + F5 to open the toolbar instead.
+              <a
+                class="inline-link"
+                href="https://www.digitaltrends.com/computing/how-to-take-a-screenshot-on-a-chromebook/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Digital Trends</a>
+              confirms Ctrl + F5 and Ctrl + Shift + F5 on external keyboards.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="no-keyboard">Screenshot on a Chromebook Without a Keyboard</h2>
+            <p>
+              No keyboard is no problem when you learn how to take a screenshot on a chromebook without one, because ChromeOS offers three keyboard-free routes. Tablet mode, Quick Settings, and a stylus each open the same capture tools, so a convertible or a ChromeOS tablet captures screenshots just as fast as a laptop. Pick the route that fits how you hold the device.
+            </p>
+
+            <h3 id="tablet-mode">Take a Screenshot in Tablet Mode With Power and Volume Down</h3>
+            <p>
+              Fold a convertible into tablet mode, or pick up a ChromeOS tablet, and the keyboard is out of the way. Press Power + Volume Down at the same time for a full-screen screenshot, the same as on an Android phone. The shot saves to Downloads and copies to the clipboard, just like a keyboard capture.
+            </p>
+            <p>
+              If nothing happens, hold both buttons for half a second and release. For more options in tablet mode, press and hold the Power button and choose Screen capture from the menu, or open Quick Settings by tapping the time.
+            </p>
+            <ol>
+              <li>Fold the Chromebook into tablet mode, or use a ChromeOS tablet.</li>
+              <li>Press Power + Volume Down at the same time.</li>
+              <li>Find the screenshot in Downloads, or paste it with Ctrl + V.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/chromebook-tablet-power-volume.png"
+                alt="Power and Volume down buttons on a Chromebook in tablet mode"
+                loading="lazy"
+              >
+            </figure>
+
+            <h3 id="quick-settings">Open Screen Capture From Quick Settings</h3>
+            <p>
+              Quick Settings is the easiest route when you do not want to memorize keys. Click the time in the bottom-right corner to open Quick Settings, then click the Screen capture tile. The same toolbar appears, with full screen, partial, window, and recording options.
+            </p>
+            <p>
+              The Quick Settings tile works in tablet mode too, if you would rather tap than press buttons. It is also the route to use when a shortcut does nothing, because it skips the keyboard entirely.
+            </p>
+            <ol>
+              <li>Click the time in the bottom-right corner to open Quick Settings.</li>
+              <li>Click the Screen capture tile.</li>
+              <li>Pick a capture type and take the screenshot.</li>
+            </ol>
+
+            <h3 id="stylus">Capture With a Stylus</h3>
+            <p>
+              On a Chromebook with a stylus, tap the stylus icon on the shelf. Capture screen takes everything, and Capture region lets you touch, hold, and drag the stylus across the part you want. The shot saves to Downloads like any other screenshot.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="shortcuts-table">Chromebook Screenshot Shortcuts at a Glance</h2>
+            <p>
+              You can take pictures using keyboard shortcuts, and the table below lists them all in one place. Use this table as a quick reference cheat sheet for how to take a screenshot on a chromebook on any Chromebook, with the external keyboard keys, the toolbar route, and the tablet route for each one. No competitor page has a table like this, so bookmark it.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">What to capture</th>
+                      <th scope="col">Built-in keyboard</th>
+                      <th scope="col">External keyboard</th>
+                      <th scope="col">Toolbar route</th>
+                      <th scope="col">Tablet or stylus route</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Entire screen</td>
+                      <td><kbd class="guide-kbd">Ctrl + Show windows</kbd></td>
+                      <td><kbd class="guide-kbd">Ctrl + F5</kbd></td>
+                      <td>Toolbar, full screen option</td>
+                      <td><kbd class="guide-kbd">Power + Volume Down</kbd></td>
+                    </tr>
+                    <tr>
+                      <td>Selected area</td>
+                      <td><kbd class="guide-kbd">Shift + Ctrl + Show windows</kbd>, then drag</td>
+                      <td><kbd class="guide-kbd">Ctrl + Shift + F5</kbd>, then drag</td>
+                      <td>Toolbar, partial option</td>
+                      <td>Stylus, Capture region</td>
+                    </tr>
+                    <tr>
+                      <td>One window</td>
+                      <td>Toolbar only</td>
+                      <td>Toolbar only</td>
+                      <td>Toolbar, window option</td>
+                      <td>Toolbar only</td>
+                    </tr>
+                    <tr>
+                      <td>Screen Capture toolbar</td>
+                      <td><kbd class="guide-kbd">Shift + Ctrl + Show windows</kbd></td>
+                      <td><kbd class="guide-kbd">Ctrl + Shift + F5</kbd></td>
+                      <td>Quick Settings, Screen capture tile</td>
+                      <td>Quick Settings, Screen capture tile</td>
+                    </tr>
+                    <tr>
+                      <td>Screen recording</td>
+                      <td><kbd class="guide-kbd">Shift + Ctrl + Show windows</kbd>, then Record</td>
+                      <td><kbd class="guide-kbd">Ctrl + Shift + F5</kbd>, then Record</td>
+                      <td>Toolbar, Screen record option</td>
+                      <td>Quick Settings, Screen capture tile</td>
+                    </tr>
+                    <tr>
+                      <td>Screenshot key</td>
+                      <td>Press the Screenshot key, if present</td>
+                      <td>None</td>
+                      <td>Toolbar, any option</td>
+                      <td>None</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p>
+              The Show windows key is the key that differs between models, so check the top row first: a rectangle with two lines is Show windows, and a camera icon is the dedicated Screenshot key. An external keyboard has neither, so F5 stands in for Show windows there. Keep this table open the first week you learn how to take a screenshot on a chromebook, and the keys will stick.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="clipboard-file">Clipboard or File: Where Your Screenshot Goes</h2>
+            <p>
+              When you learn how to take a screenshot on a chromebook, the shot goes to two places at once: a file and the clipboard. Every capture saves as a PNG in Downloads, and a copy goes on the clipboard ready to paste. Press Ctrl + V in Gmail, Google Docs, or a chat window to paste the latest shot without opening the file at all.
+            </p>
+            <p>
+              If you do not need a file, paste straight from the clipboard and ignore Downloads. The clipboard copy does not replace the saved file: ChromeOS still writes the image to the folder you picked. Once you copy something else, the clipboard copy is gone, but the file stays in Downloads.
+            </p>
+            <ol>
+              <li>Take a screenshot with any method on this page.</li>
+              <li>Press Ctrl + V where you need the shot, or open the file in Downloads.</li>
+              <li>Press Search + V to open clipboard history and paste an earlier screenshot.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="find-screenshots">Find, Rename and Change Your Screenshots</h2>
+            <p>
+              Screenshots pile up fast, so knowing how to take a screenshot on a chromebook is only half the job; finding the right file later is the other half. Where do Chromebook screenshots go? By default, to the Downloads folder, with names that carry the date and time, like Screenshot 2026-12-09 at 1.23.45 PM.
+            </p>
+            <p>
+              Where is my screenshot? In the Files app, under Downloads, unless you changed the location. Do not look in the Images folder: that is a Files filter view, not a folder, and your screenshots are not stored there.
+            </p>
+            <p>
+              The Tote at the bottom right of the shelf keeps recent captures too: select it to open one, drag it into a document, or right-click it and choose Copy image. Recordings save in the same folder as screenshots.
+            </p>
+            <ol>
+              <li>Open the Files app and click Downloads in the left column.</li>
+              <li>Click the name, or press Enter, to rename the file.</li>
+              <li>Drag the file into a folder, or into Google Drive, to file it away.</li>
+            </ol>
+
+            <h3 id="change-location">Change Where Screenshots Are Saved</h3>
+            <p>
+              Downloads is a temporary folder, and Google warns that a Chromebook short of space will sometimes delete downloaded files. To save screenshots somewhere else, open the Screen Capture toolbar, click the settings gear, then Select folder, and pick a folder in the Files app. Future screenshots go to the folder you choose, and the setting does not move shots already in Downloads.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="edit-share">Edit and Share a Screenshot</h2>
+            <p>
+              Editing starts from the preview: click the thumbnail that appears after a capture and Gallery opens, the built-in viewer and editor. Crop the shot, draw on it, add text, then save the marked-up version. If you never click the preview, it saves on its own, and you can open the file from Downloads in Gallery later. For more tools, a full
+              <a class="inline-link" href="/tools/screenshot-editor.html">screenshot editor</a>
+              adds arrows, text, blur, and crop in one place.
+            </p>
+            <p>
+              Sharing is fastest from the clipboard: paste the shot straight into a message or document with Ctrl + V. You can also drag a screenshot from the Tote into a document, or right-click it and choose Copy image. To share a file, open Downloads in the Files app, right-click the screenshot, and pick Share.
+            </p>
+            <ol>
+              <li>Click the preview after a capture to open Gallery.</li>
+              <li>Crop or annotate the shot, then save it.</li>
+              <li>Paste it with Ctrl + V, or share the file from Downloads.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="screen-recording">Record Your Screen With the Toolbar</h2>
+            <p>
+              Screen recording answers a different need, but it starts from the same place: once you know how to take a screenshot on a chromebook, recording is one more click in the same toolbar. Press Shift + Ctrl + Show windows, pick Screen record at the bottom, choose full screen, partial screen, or window, then click Record. Press Search + Shift + X, or click the Stop button, to finish.
+            </p>
+            <p>
+              You can take pictures or screen recordings using Screen Capture, the built-in tool, and the toolbar picks the microphone and the save location before you start. Recordings save as WebM files in Downloads, or as GIF files when you pick Record GIF, which has no sound. Note that some apps block recording of their video, so a protected stream can come out black.
+            </p>
+            <ol>
+              <li>Bring up the toolbar with the Shift + Ctrl + Show windows shortcut.</li>
+              <li>Pick Screen record, then choose full screen, partial, or window.</li>
+              <li>Press Record, then stop the capture when you are done.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="troubleshooting">Fix It When a Screenshot Does Not Work</h2>
+            <p>
+              The most common complaint about how to take a screenshot on a chromebook is that the shortcut does nothing at all. When screenshots are not working, start with the key itself: press Shift + Ctrl + Show windows and check the toolbar opens. The steps below cover the common issues, from a dead shortcut to a black video window.
+            </p>
+            <p>
+              A managed device can also block the keys: on a work or school Chromebook, an administrator can turn screenshots off entirely, and only the administrator can change that. Screenshots of the login or lock screen are blocked too, as
+              <a
+                class="inline-link"
+                href="https://www.hp.com/us-en/tech-takes/laptops/how-to/how-to-screenshot-on-chromebook.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >HP notes</a>
+              in its Chromebook guide. Reddit comments in the thread that ranks third for this keyword show the same confusions, and this section answers them one by one.
+            </p>
+            <p>
+              If your screenshot files are too large, change the format in Gallery, since PNG files run large. If you cannot find your screenshots, check Downloads first, then the Tote, and remember that Images is a filter view, not a folder.
+            </p>
+            <ol>
+              <li>Try the toolbar shortcut and see if the menu appears.</li>
+              <li>Open the toolbar from Quick Settings to skip the keyboard entirely.</li>
+              <li>Update ChromeOS in Settings, then About ChromeOS, and try again.</li>
+            </ol>
+
+            <h3 id="dell-models">How to Take a Screenshot on a Chromebook on a Dell, HP or Lenovo Chromebook</h3>
+            <p>
+              A Dell Chromebook, an HP Chromebook, and a Lenovo Chromebook use the same keys, and nothing changes between brands. The only difference is the top row: some newer models have a dedicated Screenshot key, and older ones do not. If a key does nothing on your Chromebook, check the shortcut route first, since another app may have taken the keys, then update ChromeOS. The same keys work on an Acer Chromebook, an Asus Chromebook, and a Google Chromebook too.
+            </p>
+
+            <h3 id="other-devices">On a Windows PC, iPhone, iPad or Android</h3>
+            <p>
+              What to do if you have a different computer or device? The keys differ, but the idea is the same.
+            </p>
+            <p>
+              On a Windows PC, press Win + Shift + S for a snip or Win + PrtScn to save the file. On an iPhone or iPad, press the side button and Volume Up together, and on Android, press Power and Volume Down. The Windows keys are covered in full in our Windows guide.
+            </p>
+          </article>
+
+          <article class="guide-card guide-card--featured">
+            <h2 id="clipsnap">A Faster Way on a Chromebook: ClipSnap AI</h2>
+            <p>
+              Once you know how to take a screenshot on a chromebook with the built-in tools, ClipSnap adds the parts they miss. There comes a point when the built-in tools stop, and that is when you need more than they offer: no built-in Chromebook method captures a scrolling or full page.
+            </p>
+            <p>
+              ClipSnap is a free Chrome extension that captures a full scrolling page in one click, something no built-in tool can do. It also gives you a full editor with arrows, text, blur and crop, and a searchable gallery, so the work of finding shots later is gone. Built-in OCR reads the text in any screenshot on your device, and seven AI actions turn it into a summary, tasks, or notes. Everything is free as of December 2026, with no account and no API key.
+            </p>
+            <p>
+              For one-click full pages, try a
+              <a class="inline-link" href="/full-page-screenshot">full page screenshot</a>
+              tool like ClipSnap. ClipSnap uses Ctrl + Shift + S for a selected area, Ctrl + Shift + V for the visible page, and Ctrl + Shift + F for the full page, so the keys feel familiar from day one.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/clipsnap-full-page-chromebook.png"
+                alt="ClipSnap AI capturing a full page on a Chromebook in one click"
+                loading="lazy"
+              >
+            </figure>
+            <div class="guide-cta-inline">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <p>These are the seven questions people ask most about how to take a screenshot on a chromebook.</p>
+
+            <div class="guide-faq-list">
+              <div class="guide-faq-card">
+                <h3 id="where-go">Where do screenshots go on a Chromebook?</h3>
+                <p>
+                  By default, to the Downloads folder in the Files app, as PNG files with the date and time in the name. Every screenshot is also copied to the clipboard, so you can paste it with Ctrl + V without opening the file. Change the location in the Screen Capture toolbar under Settings, then Select folder.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="no-keyboard-faq">How do I take a screenshot on a Chromebook without a keyboard?</h3>
+                <p>
+                  Press Power + Volume Down together in tablet mode, or open Quick Settings by tapping the time and choose the Screen capture tile. On a Chromebook with a stylus, tap the stylus icon and pick Capture screen or Capture region. All three routes open the same capture tools as the keyboard shortcuts.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="scrolling-faq">Can I take a scrolling screenshot on a Chromebook?</h3>
+                <p>
+                  Not with the built-in tools: no Chromebook method captures a scrolling or full page. Use a Chrome extension like ClipSnap, which captures a full page in one click, or take several screenshots and stitch them together by hand.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="tablet-faq">How do I take a screenshot on a Chromebook tablet?</h3>
+                <p>
+                  Press Power + Volume Down at the same time for a full screenshot. For a partial screenshot, press and hold the Power button and choose Screen capture from the menu, or open Quick Settings and tap the Screen capture tile.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="blurry-faq">Why are my screenshots blurry?</h3>
+                <p>
+                  A blurry screenshot usually comes from a low-resolution screen or a scaled display, not from the capture itself: a screenshot can only hold the pixels the screen shows. Check the display scaling in Settings, then Display, and take the shot again. If only one app looks blurry, that app may render at a lower resolution.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="incognito-faq">Can I take a screenshot in Incognito mode?</h3>
+                <p>
+                  Yes, the built-in shortcuts and the Screen Capture toolbar work in Incognito mode on a Chromebook. Chrome extensions are a different story: most extensions are turned off in Incognito unless you allow them, so enable the extension for Incognito in chrome://extensions if you need it there.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="share-faq">How do I share a screenshot quickly?</h3>
+                <p>
+                  Paste it straight from the clipboard with Ctrl + V into a message, document, or chat. Or drag the shot from the Tote into a document, or right-click it and choose Copy image. If you need the file, find it in Downloads and use the Share option on it.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="purple-cta-banner">
+            <span class="cta-pill-white">ClipSnap AI for Chrome</span>
+            <h2 id="final-thoughts">Final Thoughts</h2>
+            <p class="final-thoughts-copy">
+              Key takeaways: Ctrl + Show windows for the whole screen, Shift + Ctrl + Show windows for a part or the toolbar, Power + Volume Down in tablet mode, and ClipSnap when you need a full page. Wrapping up, the keys to remember are the three you will use every day, and the rest are one tap away. More guides and related resources live in our
+              <a class="banner-inline-link" href="/guides/">screenshot guides</a>.
+            </p>
+            <p class="final-thoughts-copy">
+              Now you know how to take a screenshot on a chromebook seven ways, from a quick full-screen capture to a full scrolling page. Start with Ctrl + Show windows for everyday captures, use Shift + Ctrl + Show windows when you need only part of the screen, and add ClipSnap when the built-in tools stop short.
+            </p>
+            <div class="cta-actions">
+              <a
+                class="btn btn-white btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+            <p class="cta-meta">
+              <a class="banner-inline-link" href="/guides/">Back to Screenshot Guides</a>
+              &middot;
+              <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

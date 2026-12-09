@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Screenshot Editor | ClipSnap AI</title>
+  <meta name="description" content="Free online screenshot editor that runs locally in your browser. Upload, paste or drop an image to crop, annotate, blur, pixelate, redact and export PNG, JPEG or WebP.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/" class="is-active">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="editor-hero section">
+      <div class="container">
+        <div class="editor-header-row">
+          <div>
+            <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/tools/">Free Tools</a>
+              <span aria-hidden="true">/</span>
+              <span>Screenshot Editor</span>
+            </nav>
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>100% Local in Your Browser, No Upload</span>
+            </div>
+            <h1 class="editor-page-title">
+              Free Online <span class="accent-purple underline-soft">Screenshot Editor</span>
+            </h1>
+            <p class="editor-lead">
+              Upload, paste with Ctrl+V, or drop any image below. Annotate with arrows, shapes, text, blur, pixelate, solid redact, and crop, then export as PNG, JPEG, or WebP.
+            </p>
+          </div>
+        </div>
+
+        <div class="editor-app" id="editor-app">
+          <input type="file" id="editor-file-input" accept="image/*" hidden>
+
+          <div class="editor-toolbar" role="toolbar" aria-label="Screenshot editor tools">
+            <div class="toolbar-group">
+              <button type="button" class="tool-btn tool-btn--primary" id="editor-upload-btn">Upload Image</button>
+              <button type="button" class="tool-btn" id="editor-paste-btn" title="Paste image from clipboard (Ctrl+V)">Paste (Ctrl+V)</button>
+            </div>
+
+            <div class="toolbar-group" aria-label="Drawing and editing tools">
+              <button type="button" class="tool-btn is-active" data-tool="select" aria-pressed="true">Select</button>
+              <button type="button" class="tool-btn" data-tool="crop" aria-pressed="false">Crop</button>
+              <button type="button" class="tool-btn" data-tool="arrow" aria-pressed="false">Arrow</button>
+              <button type="button" class="tool-btn" data-tool="line" aria-pressed="false">Line</button>
+              <button type="button" class="tool-btn" data-tool="rect" aria-pressed="false">Rectangle</button>
+              <button type="button" class="tool-btn" data-tool="circle" aria-pressed="false">Circle</button>
+              <button type="button" class="tool-btn" data-tool="text" aria-pressed="false">Text</button>
+              <button type="button" class="tool-btn" data-tool="pencil" aria-pressed="false">Pencil</button>
+              <button type="button" class="tool-btn" data-tool="blur" aria-pressed="false">Blur</button>
+              <button type="button" class="tool-btn" data-tool="pixelate" aria-pressed="false">Pixelate</button>
+              <button type="button" class="tool-btn" data-tool="solid-redact" aria-pressed="false">Solid Redact</button>
+            </div>
+
+            <div class="toolbar-group toolbar-group--style" aria-label="Color and stroke size">
+              <div class="swatch-row" role="group" aria-label="Quick colors">
+                <button type="button" class="color-swatch is-active" data-swatch="#ef4444" style="background:#ef4444" aria-label="Red"></button>
+                <button type="button" class="color-swatch" data-swatch="#5b46f6" style="background:#5b46f6" aria-label="Purple"></button>
+                <button type="button" class="color-swatch" data-swatch="#0d9488" style="background:#0d9488" aria-label="Teal"></button>
+                <button type="button" class="color-swatch" data-swatch="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+                <button type="button" class="color-swatch" data-swatch="#0f172a" style="background:#0f172a" aria-label="Dark"></button>
+                <button type="button" class="color-swatch" data-swatch="#ffffff" style="background:#ffffff" aria-label="White"></button>
+              </div>
+              <label class="sr-only" for="editor-color">Custom color</label>
+              <input type="color" id="editor-color" class="editor-color-input" value="#ef4444" title="Pick custom color">
+
+              <label class="sr-only" for="editor-size">Stroke size</label>
+              <select id="editor-size" class="editor-select" title="Stroke size">
+                <option value="2">Thin (2px)</option>
+                <option value="4" selected>Medium (4px)</option>
+                <option value="7">Thick (7px)</option>
+                <option value="11">Bold (11px)</option>
+              </select>
+            </div>
+
+            <div class="toolbar-group" aria-label="History and actions">
+              <button type="button" class="tool-btn" id="editor-undo" disabled>Undo</button>
+              <button type="button" class="tool-btn" id="editor-redo" disabled>Redo</button>
+              <button type="button" class="tool-btn" id="editor-delete" disabled>Delete Selected</button>
+              <button type="button" class="tool-btn" id="editor-clear" disabled>Clear Marks</button>
+            </div>
+
+            <div class="toolbar-group toolbar-group--export" aria-label="Export image">
+              <label class="sr-only" for="editor-export-format">Export format</label>
+              <select id="editor-export-format" class="editor-select">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="editor-export-btn" disabled>Download</button>
+            </div>
+          </div>
+
+          <div class="editor-crop-bar" id="editor-crop-bar" hidden>
+            <span>Drag the dashed handles to select your crop area.</span>
+            <div class="crop-bar-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="editor-crop-apply">Apply Crop</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="editor-crop-cancel">Cancel</button>
+            </div>
+          </div>
+
+          <div class="editor-stage" id="editor-stage">
+            <div class="editor-cdn-error" id="editor-cdn-error" role="alert" hidden>
+              <h2>Editor library could not load</h2>
+              <p>
+                The canvas editing library (Fabric.js from jsDelivr CDN) failed to load. Check your network connection and reload this page to use the editor.
+              </p>
+            </div>
+
+            <div class="editor-empty-state" id="editor-empty-state">
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              </div>
+              <h2>Drop a screenshot here, or paste with Ctrl+V</h2>
+              <p>
+                Everything stays in your browser. Nothing is uploaded to any server.
+              </p>
+              <div class="empty-state-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="editor-empty-upload-btn">Choose Image File</button>
+              </div>
+            </div>
+
+            <div class="editor-canvas-wrap" id="editor-canvas-wrap" hidden>
+              <canvas id="editor-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="editor-statusbar">
+            <span id="editor-status">Ready. Upload an image, paste with Ctrl+V, or drop a file anywhere on this page.</span>
+            <span>Local-first processing, no server upload</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Quick guide</span>
+          <h2 class="section-title">How to edit a screenshot in <span class="accent-purple">3 steps.</span></h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-pill">Local open</span>
+            </div>
+            <h3>Open your image</h3>
+            <p>
+              Click Upload Image, drag and drop a file onto the canvas, or paste a screenshot from your clipboard with Ctrl+V.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-pill">Annotate &amp; hide</span>
+            </div>
+            <h3>Edit and redact</h3>
+            <p>
+              Add arrows, lines, shapes, text, and freehand pencil marks. Hide sensitive info with blur, pixelate, or solid redact, or trim edges with crop.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-pill">PNG, JPEG, WebP</span>
+            </div>
+            <h3>Export cleanly</h3>
+            <p>
+              Choose PNG, JPEG, or WebP in the toolbar and click Download to save the finished image straight to your device.
+            </p>
+          </li>
+        </ol>
+
+        <div class="how-cta-row">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+              <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+              <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+            </svg>
+            <span>Add to Chrome, It is Free</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="editor-faq">
+      <div class="container faq-container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow eyebrow--teal">Editor FAQ</span>
+          <h2 class="section-title">Common <span class="accent-purple">questions.</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ed-faq-1" id="ed-btn-1">
+              <span>Is it free?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="ed-faq-1" role="region" aria-labelledby="ed-btn-1" hidden>
+              <p>
+                Yes. The online screenshot editor is 100 percent free, with no account, no watermark, and no limit on edits or exports.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ed-faq-2" id="ed-btn-2">
+              <span>Are images uploaded anywhere?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="ed-faq-2" role="region" aria-labelledby="ed-btn-2" hidden>
+              <p>
+                No. All image reading, drawing, blur, pixelate, redaction, cropping, and export run locally inside your browser. Your screenshots never leave your device.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ed-faq-3" id="ed-btn-3">
+              <span>Which formats can I open and export?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="ed-faq-3" role="region" aria-labelledby="ed-btn-3" hidden>
+              <p>
+                You can open standard browser image formats such as PNG, JPEG, WebP, and GIF, and export your edited result as PNG, JPEG, or WebP.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="ed-faq-4" id="ed-btn-4">
+              <span>Does it work on mobile?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="ed-faq-4" role="region" aria-labelledby="ed-btn-4" hidden>
+              <p>
+                Yes. The toolbar wraps cleanly on smaller viewports and the canvas scales to fit your screen while keeping full export resolution.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="purple-cta-banner">
+          <span class="cta-pill-white">Want one-click capture too?</span>
+          <h2>Capture, edit, and organize with AI in Chrome.</h2>
+          <p>
+            Get full-page capture, built-in editor, searchable gallery, offline OCR, and 7 Gemini AI tools free.
+          </p>
+          <div class="cta-actions">
+            <a
+              class="btn btn-white btn-lg"
+              href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3.5"></circle>
+                <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+              </svg>
+              <span>Add to Chrome, It is Free</span>
+            </a>
+          </div>
+          <p class="cta-meta">Live on Chrome Web Store, v2.3.1, 5.87 MB, offered by Zainii.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+  <script src="../script.js"></script>
+  <script src="screenshot-editor.js"></script>
+</body>
+</html>

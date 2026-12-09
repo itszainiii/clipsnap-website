@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot Guides | ClipSnap AI</title>
+  <meta name="description" content="Step-by-step screenshot guides for Windows 11 and 10, Mac, and Chromebook from ClipSnap AI.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/" class="is-active">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guides-hub-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Guides</span>
+        </nav>
+
+        <div class="hero-badge-teal">
+          <span class="teal-dot" aria-hidden="true"></span>
+          <span>ClipSnap AI Guides</span>
+        </div>
+
+        <h1>Screenshot Guides</h1>
+        <p class="hero-description">
+          Step-by-step guides for built-in screenshot shortcuts, where captures are saved, and how to take full scrolling screenshots in Chrome.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="guides-grid">
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Available now</span>
+            <div class="hub-thumb">
+              <img
+                src="../assets/clipsnap-full-page-windows.png"
+                alt="ClipSnap AI capturing a full page on Windows in one click"
+                loading="lazy"
+              >
+            </div>
+            <h2>How to Take a Screenshot on Windows: 7 Quick Methods That Work</h2>
+            <p>
+              Step-by-step methods for Windows 11 and 10, including Win+Shift+S, Win+PrtScn, PrtScn, Alt+PrtScn, Xbox Game Bar, the Snipping Tool app, and one-click full-page capture.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/guides/how-to-take-a-screenshot-on-windows.html">
+                <span>Read Windows guide</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Available now</span>
+            <h2>How to Take a Screenshot on Mac: 7 Easy Ways That Work</h2>
+            <p>
+              Step-by-step methods for MacBook and iMac, including Command-Shift-3, Command-Shift-4, Command-Shift-4 and Space, Command-Shift-5, Touch Bar, screen recording, and full-page capture.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/guides/how-to-take-a-screenshot-on-mac.html">
+                <span>Read Mac guide</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Available now</span>
+            <h2>How to Take a Screenshot on a Chromebook: 7 Easy Ways That Work</h2>
+            <p>
+              Step-by-step methods for ChromeOS, including Ctrl + Show windows, Shift + Ctrl + Show windows, the Screen Capture toolbar, tablet mode, Quick Settings, stylus, and full-page capture.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/guides/how-to-take-a-screenshot-on-chromebook.html">
+                <span>Read Chromebook guide</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="feature-pages">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow--teal">Feature guides</span>
+          <h2 class="section-title">Extension <span class="accent-purple">Feature Pages</span></h2>
+          <p class="section-subtitle">
+            Deep dives on ClipSnap AI capture modes, Chrome DevTools methods, and browser comparisons.
+          </p>
+        </div>
+
+        <div class="guides-grid">
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Feature page</span>
+            <div class="hub-thumb">
+              <img
+                src="../assets/clipsnap-full-page-windows.png"
+                alt="ClipSnap AI capturing a full page screenshot in Chrome in one click"
+                loading="lazy"
+              >
+            </div>
+            <h3>Full Page Screenshot: Capture Any Webpage in One Click</h3>
+            <p>
+              Compare full page, visible page, and selected area modes, Chrome DevTools steps, PNG/JPEG/WebP exports, troubleshooting, and competitor comparisons.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/full-page-screenshot">
+                <span>Read Full Page Guide</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Feature page</span>
+            <div class="hub-thumb">
+              <img
+                src="../assets/07-ocr-enhancement.png"
+                alt="ClipSnap AI offline OCR and image text extraction panel"
+                loading="lazy"
+              >
+            </div>
+            <h3>Image to Text: Turn Any Screenshot Into Editable Text</h3>
+            <p>
+              Compare offline extension OCR, the free browser OCR tool, supported formats, accuracy tips, and rival OCR tools.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/image-to-text">
+                <span>Read Image to Text Guide</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Feature page</span>
+            <div class="hub-thumb">
+              <img
+                src="../assets/03-editor-light-ai.png"
+                alt="ClipSnap AI built-in screenshot editor with annotation tools and text options"
+                loading="lazy"
+              >
+            </div>
+            <h3>Add Text to Image: Write on Screenshots and Photos Free</h3>
+            <p>
+              Add text overlays, arrows, shapes, blur, pixelate, and solid redact to screenshots with the extension or free browser editor.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/add-text-to-image">
+                <span>Read Add Text to Image Guide</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Feature page</span>
+            <div class="hub-thumb">
+              <img
+                src="../assets/01-quick-capture-popup.png"
+                alt="ClipSnap AI quick capture popup showing Select Area, Visible Page, and Full Page options"
+                loading="lazy"
+              >
+            </div>
+            <h3>Best Free Screen Capture Software: Free Screenshots Without the Catch</h3>
+            <p>
+              Honest comparison of 12 free screen capture tools, quick picks by job, free vs trial catches, and Chrome extension tips.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/best-free-screen-capture-software">
+                <span>Read Screen Capture Guide</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="purple-cta-banner">
+          <span class="cta-pill-white">Free Chrome extension</span>
+          <h2>Capture Full Pages in One Click</h2>
+          <p class="final-thoughts-copy">
+            Add ClipSnap AI to Chrome for full scrolling page capture, built-in editing, offline English OCR, and a searchable local gallery.
+          </p>
+          <div class="cta-actions">
+            <a
+              class="btn btn-white btn-lg"
+              href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3.5"></circle>
+                <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+              </svg>
+              <span>Add to Chrome, It is Free</span>
+            </a>
+          </div>
+          <p class="cta-meta">
+            <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

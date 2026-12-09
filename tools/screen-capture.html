@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Screen Capture Tool | ClipSnap AI</title>
+  <meta name="description" content="Free online screen capture tool in your browser. Share any screen, window, or browser tab with getDisplayMedia, grab a still frame, and download PNG or JPEG locally.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/" class="is-active">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="editor-hero section">
+      <div class="container">
+        <div class="editor-header-row">
+          <div>
+            <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/tools/">Free Tools</a>
+              <span aria-hidden="true">/</span>
+              <span>Screen Capture</span>
+            </nav>
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>100% Local in Your Browser, No Upload</span>
+            </div>
+            <h1 class="editor-page-title">
+              Free Online <span class="accent-purple underline-soft">Screen Capture Tool</span>
+            </h1>
+            <p class="editor-lead">
+              Click Start Capture to pick any screen, window, or browser tab in your browser. Grab a crisp still frame locally, then download PNG or JPEG with zero account and zero upload.
+            </p>
+          </div>
+        </div>
+
+        <div class="editor-app" id="capture-app">
+          <div class="editor-toolbar" role="toolbar" aria-label="Screen capture controls">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-primary btn-sm" id="capture-start-btn">Start Capture</button>
+              <button type="button" class="tool-btn" id="capture-frame-btn" disabled>Capture Frame</button>
+              <button type="button" class="tool-btn" id="capture-stop-btn" disabled>Stop Capture</button>
+            </div>
+
+            <div class="toolbar-group">
+              <button type="button" class="tool-btn" id="capture-sample-btn">Try with a sample image</button>
+            </div>
+
+            <div class="toolbar-group toolbar-group--export" aria-label="Export frame">
+              <button type="button" class="btn btn-primary btn-sm" id="capture-download-png" disabled>Download PNG</button>
+              <button type="button" class="tool-btn" id="capture-download-jpeg" disabled>Download JPEG</button>
+            </div>
+          </div>
+
+          <div class="capture-workspace">
+            <div class="editor-cdn-error capture-fallback-banner" id="capture-fallback-msg" role="status" hidden>
+              <h2 id="capture-fallback-title">Screen capture needs browser permission</h2>
+              <p id="capture-fallback-text">
+                Allow screen sharing when prompted to capture any tab, window, or monitor. Need one-click full page captures without permission prompts? Install the free ClipSnap AI Chrome extension instead.
+              </p>
+              <div class="capture-fallback-actions">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Add to Chrome, It is Free</span>
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" id="capture-fallback-sample-btn">
+                  <span>Try with a sample image</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="capture-grid">
+              <div class="capture-pane" id="capture-live-pane">
+                <div class="ocr-output-head">
+                  <strong>Live Stream Preview</strong>
+                  <span id="capture-stream-badge" class="ocr-counts">Idle</span>
+                </div>
+
+                <div class="editor-empty-state" id="capture-empty-state">
+                  <div class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  </div>
+                  <h2>Start a live capture or test a sample</h2>
+                  <p>
+                    Use your browser screen picker to capture a tab, window, or full monitor locally. Nothing leaves your computer.
+                  </p>
+                  <div class="empty-state-actions capture-empty-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="capture-empty-start-btn">Start Capture</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="capture-empty-sample-btn">Try with a sample image</button>
+                  </div>
+                </div>
+
+                <div class="capture-media-wrap" id="capture-live-wrap" hidden>
+                  <video id="capture-video" class="capture-video" autoplay playsinline muted></video>
+                </div>
+              </div>
+
+              <div class="capture-pane" id="capture-still-pane">
+                <div class="ocr-output-head">
+                  <strong>Captured Still Frame</strong>
+                  <span id="capture-frame-dims" class="ocr-counts">No frame captured yet</span>
+                </div>
+
+                <div class="capture-still-empty" id="capture-still-empty">
+                  <p>
+                    Click Capture Frame while sharing, or click Try with a sample image to preview and download a still PNG or JPEG.
+                  </p>
+                </div>
+
+                <div class="capture-media-wrap" id="capture-still-wrap" hidden>
+                  <canvas id="capture-canvas" class="capture-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-statusbar">
+            <span id="capture-status">Ready. Click Start Capture to pick a screen, window, or tab, or try a sample image.</span>
+            <span>Local-first capture, no server upload</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title">How to capture your screen in <span class="accent-purple">3 steps.</span></h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-pill">Screen picker</span>
+            </div>
+            <h3>Start capture</h3>
+            <p>
+              Click Start Capture and choose whether to share a browser tab, an application window, or your entire monitor.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-pill">Grab still</span>
+            </div>
+            <h3>Capture frame</h3>
+            <p>
+              Preview your live stream on the left and click Capture Frame at the exact moment you want to freeze into a crisp still image.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-pill">Local export</span>
+            </div>
+            <h3>Download PNG or JPEG</h3>
+            <p>
+              Click Stop Capture to close sharing, then save your captured frame directly as a PNG or JPEG file.
+            </p>
+          </li>
+        </ol>
+
+        <div class="how-cta-row">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+              <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+              <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+            </svg>
+            <span>Add to Chrome, It is Free</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capture-faq">
+      <div class="container faq-container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow eyebrow--teal">Screen Capture FAQ</span>
+          <h2 class="section-title">Common <span class="accent-purple">questions.</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cap-faq-1" id="cap-btn-1">
+              <span>Is the web Screen Capture tool free?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="cap-faq-1" role="region" aria-labelledby="cap-btn-1" hidden>
+              <p>
+                Yes. The online Screen Capture tool is 100 percent free, with no account, no watermark, and no time limit.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cap-faq-2" id="cap-btn-2">
+              <span>Are captured frames sent to a server?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="cap-faq-2" role="region" aria-labelledby="cap-btn-2" hidden>
+              <p>
+                No. Screen sharing and canvas frame export use local browser APIs only. Nothing leaves your computer.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cap-faq-3" id="cap-btn-3">
+              <span>Can this web tool capture full scrolling pages?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="cap-faq-3" role="region" aria-labelledby="cap-btn-3" hidden>
+              <p>
+                Browser screen sharing captures what is visible on a tab, window, or monitor. For one-click full scrolling webpage screenshots, add the free ClipSnap AI Chrome extension.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="cap-faq-4" id="cap-btn-4">
+              <span>What happens if screen permission is denied or unsupported?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel" id="cap-faq-4" role="region" aria-labelledby="cap-btn-4" hidden>
+              <p>
+                You can click Try with a sample image to test frame downloading right away, or install the ClipSnap AI Chrome extension for one-click captures with no screen-sharing prompt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="purple-cta-banner">
+          <span class="cta-pill-white">Want one-click full page capture?</span>
+          <h2>Capture, edit, and organize with AI in Chrome.</h2>
+          <p>
+            Get one-click full page capture, built-in editor, searchable gallery, offline English OCR, and 7 Gemini AI tools free.
+          </p>
+          <div class="cta-actions">
+            <a
+              class="btn btn-white btn-lg"
+              href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3.5"></circle>
+                <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+              </svg>
+              <span>Add to Chrome, It is Free</span>
+            </a>
+          </div>
+          <p class="cta-meta">Live on Chrome Web Store, v2.3.1, 5.87 MB, offered by Zainii.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="screen-capture.js"></script>
+</body>
+</html>

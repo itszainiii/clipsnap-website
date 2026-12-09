@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Take a Screenshot on Mac: 7 Ways on MacBook</title>
+  <meta name="description" content="How to take a screenshot on Mac with Command-Shift-3, Command-Shift-4 and Command-Shift-5. MacBook and iMac methods, plus full-page capture.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/" class="is-active">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guide-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Mac Screenshot Guide</span>
+        </nav>
+
+        <div class="guide-hero-grid">
+          <div class="guide-hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>Mac Screenshot Guide</span>
+            </div>
+
+            <h1 class="guide-hero-title">How to Take a Screenshot on Mac: 7 Easy Ways That Work</h1>
+
+            <p class="hero-description">
+              The quick answer to how to take a screenshot on mac is Command-Shift-3: press the three keys together and the whole screen saves to your desktop as a PNG file. Command-Shift-4 captures part of the screen, Command-Shift-4 then Space captures one window, and Command-Shift-5 opens the Screenshot app for the toolbar, a timer and screen recording. This guide shows all seven methods step by step, where each shot goes, and how to fix the two problems people hit most.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="/guides/">
+                <span>All Screenshot Guides</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-hero-media">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">Mac Screenshot Toolbar</span>
+              </div>
+              <figure class="guide-figure guide-figure--hero">
+                <img
+                  src="../assets/mac-screenshot-toolbar.png"
+                  alt="How to take a screenshot on Mac with the Screenshot toolbar"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-toc-card">
+          <p class="guide-toc-label">Quick jump to built-in methods</p>
+          <ol class="guide-method-list">
+            <li><a class="inline-link" href="#full-screen">Command-Shift-3: capture the whole screen</a></li>
+            <li><a class="inline-link" href="#selected-area">Command-Shift-4: capture part of the screen</a></li>
+            <li><a class="inline-link" href="#window-menu">Command-Shift-4 then Space: capture a window or menu</a></li>
+            <li><a class="inline-link" href="#screenshot-toolbar">Command-Shift-5: open the Screenshot toolbar and record the screen</a></li>
+            <li><a class="inline-link" href="#touch-bar">Command-Shift-6: capture the Touch Bar</a></li>
+          </ol>
+          <p class="guide-intro-lead">
+            Taking screenshots on a Mac is a daily habit for students, office workers, and support teams, and every method below works on a MacBook Air, a MacBook Pro, an iMac, or a Mac mini, so this guide covers how to take a screenshot on mac on any Mac you own. You need no extra app for the first six methods, and the seventh is a free Chrome extension for the one job no built-in Mac method can do: a full scrolling page. Apple's support page also includes a short video that shows each shortcut in action.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted guide-article-section">
+      <div class="container">
+        <div class="guide-article-wrap">
+          <article class="guide-card">
+            <h2 id="full-screen">Capture the Whole Screen With Command-Shift-3</h2>
+            <p>
+              Press Command-Shift-3 and the whole screen saves at once. The file lands on your Desktop, and a small thumbnail appears in the bottom-right corner for a few seconds. Click the thumbnail to edit the screenshot, or wait for it to save on its own.
+            </p>
+            <p>
+              This is the one to learn first, because every other method on this page builds on the same habit: press the keys, then find the file on the Desktop. Most people learn how to take a screenshot on mac with this shortcut first, and the keys work the same on a MacBook Air, a MacBook Pro, and an iMac.
+            </p>
+            <ol>
+              <li>Press Command-Shift-3.</li>
+              <li>Wait for the thumbnail in the bottom-right corner, or let the file save to the Desktop.</li>
+              <li>Click the thumbnail to edit the screenshot, or open the file from the Desktop.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="selected-area">Capture Part of the Screen With Command-Shift-4</h2>
+            <p>
+              How to take a screenshot on mac of a cropped area is the question Command-Shift-4 answers: press the keys and the pointer turns into a crosshair. Drag the crosshair over the part you want, then release the mouse or trackpad button to take the shot.
+            </p>
+            <p>
+              A partial screenshot is the same as a selected area. This is region capture (Shift+Cmd+4), and it is the method to use for a chat message, a bug report, or a form field. While you drag, press and hold Space to move the area without changing its size, and press Esc to cancel the shot. The shot saves to the Desktop like a full-screen capture.
+            </p>
+            <ol>
+              <li>Press Command-Shift-4.</li>
+              <li>Drag the crosshair over the part of the screen you want.</li>
+              <li>Release the mouse or trackpad button to take the screenshot.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/mac-command-shift-4-crosshair.png"
+                alt="Command-Shift-4 crosshair selecting part of the screen on a Mac"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="window-menu">Capture a Window or Menu With Command-Shift-4 and Space</h2>
+            <p>
+              A window or a menu needs one more key. This is how to take a screenshot on mac of a single window: press Command-Shift-4, then press Space, and the pointer turns into a camera. Move the camera over the window or menu to highlight it, then click to capture it.
+            </p>
+            <p>
+              Hold Option while you click to drop the window shadow from the shot, which gives you a clean rectangle with no shadow edge. To capture a menu and its items, open the menu first, press Command-Shift-4, then drag over the menu items you want.
+            </p>
+            <ol>
+              <li>Open the window or menu you want to capture.</li>
+              <li>Press Command-Shift-4, then press Space.</li>
+              <li>Move the camera pointer over the window and click to capture it.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/mac-window-camera-pointer.png"
+                alt="Command-Shift-4 and Space camera pointer over a window on a Mac"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="screenshot-toolbar">Use the Screenshot Toolbar: Command-Shift-5</h2>
+            <p>
+              Yes, there is a dedicated program for taking screenshots: the Screenshot app, and learning how to take a screenshot on mac with it takes one more key. Press Command-Shift-5 and a toolbar appears at the bottom of the screen, with buttons for the whole screen, a selected area, a window, and recording. The app works on macOS Mojave 10.14 or later, and you can also open it from the Utilities folder in Applications.
+            </p>
+            <p>
+              The Screenshot app Options menu is where the extras live: set a screenshot timer, choose where screenshots are saved, choose whether the floating thumbnail appears, and choose whether the mouse pointer shows in the shot. You can take a screenshot or record a video from the same toolbar, so this is the one place to learn if you only learn one.
+            </p>
+            <ol>
+              <li>Press Command-Shift-5 to open the Screenshot app.</li>
+              <li>Pick a capture button: entire screen, selected area, or selected window.</li>
+              <li>Click Capture, or press Return, to take the screenshot.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/mac-screenshot-app-options.png"
+                alt="Screenshot app Options menu with save location and timer on a Mac"
+                loading="lazy"
+              >
+            </figure>
+
+            <h3 id="timer">Set a Timer Before You Capture</h3>
+            <p>
+              Use the timer when a menu closes the moment you press a key. Open the Screenshot app, pick a 5 or 10 second delay in the Options menu, then open the menu and wait. The tool captures the screen after the timer runs out.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="touch-bar">Capture the Touch Bar With Command-Shift-6</h2>
+            <p>
+              Only older MacBook Pro models have a Touch Bar, a thin touch strip above the keyboard, and Command-Shift-6 captures it. Press the keys and the Touch Bar image saves to the Desktop like any other screenshot. Newer MacBooks have no Touch Bar at all, so this shortcut does nothing on them.
+            </p>
+            <ol>
+              <li>Press Command-Shift-6.</li>
+              <li>Find the Touch Bar image on the Desktop.</li>
+            </ol>
+            <p>
+              The Touch Bar models are the MacBook Pro models from 2016 to 2020 that shipped with the strip. If your MacBook has no Touch Bar, skip this method: the other six cover everything else. Either way, this is the least used of the seven ways to learn how to take a screenshot on mac.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="screen-recording">Record Your Screen With Command-Shift-5</h2>
+            <p>
+              Screen recording answers a different need, but it starts from the same place: once you know how to take a screenshot on mac, recording is one more click in the same toolbar. Press Command-Shift-5, pick Record Entire Screen or Record Selected Portion, then click Record. Click the Stop button in the menu bar to finish.
+            </p>
+            <p>
+              You can take pictures or screen recordings using Screenshot, the built-in app, and the Options menu picks the microphone and the save location before you start. Recordings save as MOV files, and you can trim the ends from the floating thumbnail after you stop, as MacRumors shows in its recording guide:
+              <a
+                class="inline-link"
+                href="https://www.macrumors.com/how-to/record-mac-screen/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >MacRumors</a>.
+              Note that some apps block recording of their video, so a protected stream can come out black.
+            </p>
+            <ol>
+              <li>Press Command-Shift-5 to open the Screenshot app.</li>
+              <li>Pick Record Entire Screen or Record Selected Portion.</li>
+              <li>Press Record, then stop the capture from the menu bar.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="shortcuts-table">Mac Screenshot Shortcuts at a Glance</h2>
+            <p>
+              You can take pictures using keyboard shortcuts, and the table below lists them all in one place. Use this table as a quick reference cheat sheet for how to take a screenshot on mac on any Mac, with the Windows equivalent and the clipboard variant for each one.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Mac shortcut</th>
+                      <th scope="col">What it does</th>
+                      <th scope="col">Windows equivalent</th>
+                      <th scope="col">Clipboard variant</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><kbd class="guide-kbd">Command-Shift-3</kbd></td>
+                      <td>Capture the entire screen</td>
+                      <td><kbd class="guide-kbd">PrtScn</kbd></td>
+                      <td><kbd class="guide-kbd">Control-Command-Shift-3</kbd></td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Command-Shift-4</kbd></td>
+                      <td>Capture a selected area</td>
+                      <td><kbd class="guide-kbd">Win+Shift+S</kbd></td>
+                      <td><kbd class="guide-kbd">Control-Command-Shift-4</kbd></td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Command-Shift-4, then Space</kbd></td>
+                      <td>Capture a window or menu</td>
+                      <td><kbd class="guide-kbd">Alt+PrtScn</kbd></td>
+                      <td><kbd class="guide-kbd">Control-Command-Shift-4, then Space</kbd></td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Command-Shift-5</kbd></td>
+                      <td>Open the Screenshot toolbar</td>
+                      <td><kbd class="guide-kbd">Win+Shift+S</kbd></td>
+                      <td>No clipboard variant</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Command-Shift-6</kbd></td>
+                      <td>Capture the Touch Bar</td>
+                      <td>None</td>
+                      <td><kbd class="guide-kbd">Control-Command-Shift-6</kbd></td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Command-Shift-5, then Record</kbd></td>
+                      <td>Record the screen</td>
+                      <td><kbd class="guide-kbd">Win+G</kbd></td>
+                      <td>No clipboard variant</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p>
+              Every Windows shortcut mapped to Mac is in this table, so a switcher can look up any key in one glance. Apple's own
+              <a
+                class="inline-link"
+                href="https://support.apple.com/en-us/102646"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Apple Support</a>
+              page lists the same shortcuts with pictures of each key combination.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="clipboard-file">Clipboard or File: Where Your Screenshot Goes</h2>
+            <p>
+              A screenshot can go to a file or to the clipboard, and the difference is one key: Control. Hold Control with any shortcut to copy the shot instead of saving it, then paste it with Command-V into a document, a chat, or an image editor.
+            </p>
+            <p>
+              If you do not need a file, hold Control when you press the shortcut, and nothing lands on the Desktop. If the shot already saved, Control-click the floating thumbnail and choose Save to Clipboard from the menu. Once it is in the clipboard, paste it into a document with Command-V, and the shot is gone the moment you copy something else.
+            </p>
+            <ol>
+              <li>Press Control with the shortcut, for example Control-Command-Shift-4.</li>
+              <li>Paste the shot with Command-V where you need it.</li>
+              <li>Or Control-click the floating thumbnail and choose Save to Clipboard.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="find-screenshots">Find, Rename and Change Your Screenshots</h2>
+            <p>
+              Screenshots pile up fast, so knowing how to take a screenshot on mac is only half the job; finding the right file later is the other half. Where do Mac screenshots go? By default, to the Desktop, with names that start with Screen Shot and carry the date and time, like Screen Shot 2026-12-09 at 1.23.45 PM.
+            </p>
+            <p>
+              Where is my screenshot? On the Desktop, unless you changed the location in the Screenshot app Options menu. Do not look in the Pictures folder: screenshots do not go there unless you move them. Rename a file by clicking its name in Finder, or press Return with the file selected.
+            </p>
+            <ol>
+              <li>Open Finder and look on the Desktop for files that start with Screen Shot.</li>
+              <li>Click the name, or press Return, to rename the file.</li>
+              <li>Drag the file into a folder to file it away.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/mac-floating-thumbnail-markup.png"
+                alt="Floating thumbnail opened in Markup with annotation tools on a Mac"
+                loading="lazy"
+              >
+            </figure>
+
+            <h3 id="markup">Annotate a Screenshot With Markup</h3>
+            <p>
+              Editing screenshots after capture starts with the floating thumbnail: click it and Markup opens, with a pen, a highlighter, shapes, text, and crop. Draw an arrow, add a note, then click Done to save the marked-up shot. If you never click the thumbnail, it saves on its own after a few seconds, and you can open the file in Preview to mark it up later. For more tools, a full
+              <a class="inline-link" href="/tools/screenshot-editor.html">screenshot editor</a>
+              adds arrows, text, blur and crop in one place.
+            </p>
+
+            <h3 id="terminal">Change the Format or Location With Terminal</h3>
+            <p>
+              To save screenshots in other file formats than PNG, change the format in Terminal or open the file in Preview and export it as JPG, TIFF, or PDF. In Terminal, type defaults write com.apple.screencapture type jpg, then press Return. To change where screenshots go, type defaults write com.apple.screencapture location followed by the folder path. The Terminal command screencapture takes screenshots from the command line too: screencapture -T 5 ~/Desktop/shot.png waits five seconds, then saves the shot.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="troubleshooting">Fix It When a Screenshot Does Not Work</h2>
+            <p>
+              The most common complaint about how to take a screenshot on mac is that the shortcut does nothing at all. When screenshots are not working, start with the shortcut itself: open System Settings, then Keyboard, then Keyboard Shortcuts, and check that the Screenshots shortcuts are turned on. The steps below cover troubleshooting common issues, from a dead shortcut to a black video window.
+            </p>
+            <p>
+              A third-party app can also steal the keys: screenshot tools, Dropbox, OneDrive, Zoom, and remote desktop apps sometimes claim Command-Shift-3 or Command-Shift-4 for themselves. Quit the app or change its shortcut, then try again. If your screenshot files are too large, change the format to JPG in Terminal or Preview, since PNG files run large. If you cannot find your screenshots, check the Desktop first, then the save location in the Screenshot app Options menu.
+            </p>
+            <ol>
+              <li>Press Command-Shift-5 to check the Screenshot app opens.</li>
+              <li>Open System Settings, then Keyboard, then Keyboard Shortcuts, and turn the Screenshots shortcuts back on.</li>
+              <li>Quit any third-party screenshot app and try the shortcut again.</li>
+            </ol>
+
+            <h3 id="macbook-models">How to Take a Screenshot on Mac on a MacBook Air or MacBook Pro</h3>
+            <p>
+              A MacBook Air and a MacBook Pro use the same keys, and neither has a Print Screen key, so nothing changes between the two. The only difference is the Touch Bar: some older MacBook Pro models have one, and Command-Shift-6 captures it, while the MacBook Air never had one. If a key does nothing on a MacBook, check the shortcut settings first, since another app may have taken the keys.
+            </p>
+
+            <h3 id="other-devices">On a Windows PC, iPhone, iPad or Android</h3>
+            <p>
+              What to do if you have a different computer or device? The keys differ, but the idea is the same.
+            </p>
+            <p>
+              On a Windows PC, press Win+Shift+S for a snip or Win+PrtScn to save the file. On an iPhone or iPad, press the side button and Volume Up together, and on Android, press Power and Volume Down. The Windows keys are covered in full in our Windows guide.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="windows-switchers">If You Switched From Windows</h2>
+            <p>
+              If you just moved from a Windows PC, how to take a screenshot on mac feels backwards at first: there is no Print Screen key, and the keys use Command instead of Control. Macs do not have a Print Screen key because Apple never put one on the keyboard: the whole screen is Command-Shift-3, a selected area is Command-Shift-4, and a window is Command-Shift-4 then Space.
+            </p>
+            <p>
+              Other differences between Windows and Mac screenshots are small but easy to trip over: Mac screenshots save as files on the Desktop by default, while the Windows Snipping Tool copies to the clipboard, and the Mac shows a floating thumbnail you can click to edit. The Screenshot toolbar is the closest thing to the Snipping Tool on a Mac, with the same capture choices in one bar.
+            </p>
+            <p>
+              The fastest Mac screenshot workflow for a Windows switcher has four steps:
+            </p>
+            <ol>
+              <li>Press Command-Shift-4 for a selected area, or Command-Shift-3 for the whole screen.</li>
+              <li>Hold Control with the shortcut when you want the clipboard instead of a file.</li>
+              <li>Click the floating thumbnail to mark the shot up, or let it save to the Desktop.</li>
+              <li>Find the file on the Desktop by its Screen Shot name.</li>
+            </ol>
+
+            <h3 id="remap-settings">Remap a Shortcut in System Settings</h3>
+            <p>
+              To remap a key to work like Print Screen, open System Settings, then Keyboard, then Keyboard Shortcuts, and click Screenshots in the sidebar. Apple's
+              <a
+                class="inline-link"
+                href="https://support.apple.com/guide/mac-help/take-a-screenshot-mh26782/mac"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Mac User Guide</a>
+              lists the same path, and you can set any key combination you like. One warning: Command-Shift-S is normally Save As in Mac apps, so picking it can cause confusion.
+            </p>
+
+            <h3 id="karabiner">Remap With Karabiner-Elements</h3>
+            <p>
+              For deeper remapping, Karabiner-Elements is a free third-party tool that can turn any key into a screenshot key, including a Print Screen key on a Windows keyboard. On a Windows keyboard, the Windows key works as Command and Alt works as Option, so the Mac shortcuts work with those keys. If you run Windows on your Mac through Boot Camp or a virtual machine such as Parallels, VMware Fusion or UTM, the Windows keys work inside Windows as usual.
+            </p>
+
+            <h3 id="common-mistakes">Common Mistakes Windows Switchers Make</h3>
+            <p>Five mistakes trip up nearly every switcher:</p>
+            <ul>
+              <li>Pressing Control instead of Command: Control copies to the clipboard on a Mac, so Control-Command-Shift-4 copies the shot instead of saving it.</li>
+              <li>Looking for screenshots in the Pictures folder: they save to the Desktop, not Pictures.</li>
+              <li>Expecting screenshots to auto-copy to clipboard: they save as files unless you hold Control.</li>
+              <li>Not using the floating thumbnail: click it to mark the shot up before it saves.</li>
+              <li>Using Snipping Tool habits: Win+Shift+S does nothing on a Mac; Command-Shift-4 is the matching key.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card guide-card--featured">
+            <h2 id="clipsnap">A Faster Way on Mac: ClipSnap AI</h2>
+            <p>
+              Once you know how to take a screenshot on mac with the built-in tools, ClipSnap adds the parts they miss. There comes a point when the built-in tools stop, and that is when you need more than they offer: no built-in Mac method captures a scrolling or full page.
+            </p>
+            <p>
+              ClipSnap is a free Chrome extension that captures a full scrolling page in one click, something no built-in tool can do. It also gives you a full editor with arrows, text, blur and crop, and a searchable gallery, so the work of finding shots later is gone. Built-in OCR reads the text in any screenshot on your device, and seven AI actions turn it into a summary, tasks, or notes. Everything is free as of December 2026, with no account and no API key.
+            </p>
+            <p>
+              For one-click full pages, try a
+              <a class="inline-link" href="/full-page-screenshot">full page screenshot</a>
+              tool like ClipSnap. ClipSnap uses Ctrl+Shift+S for a selected area, Ctrl+Shift+V for the visible page, and Ctrl+Shift+F for the full page, so the keys feel familiar from day one.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/clipsnap-full-page-mac.png"
+                alt="ClipSnap AI capturing a full page on Mac in one click"
+                loading="lazy"
+              >
+            </figure>
+            <div class="guide-cta-inline">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="faq">Frequently Asked Questions</h2>
+            <p>These are the five questions people ask most about how to take a screenshot on mac.</p>
+
+            <div class="guide-faq-list">
+              <div class="guide-faq-card">
+                <h3 id="where-go">Where do screenshots go on a Mac?</h3>
+                <p>
+                  By default, to the Desktop. Files start with Screen Shot and carry the date and time. Change the location in the Screenshot app Options menu, or with the Terminal command in the section above.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="copy-clipboard">How do I copy a screenshot to the clipboard instead of saving it?</h3>
+                <p>
+                  Hold Control with the shortcut, for example Control-Command-Shift-4, then paste with Command-V. If the shot is already saved as a file, Control-click the thumbnail that appears and use the menu option that copies it to the clipboard.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="record-screen">How do I record my Mac screen?</h3>
+                <p>
+                  Use the Screenshot toolbar: open it with Command-Shift-5, pick a record option, and stop the capture from the menu bar. Your Mac saves the clip as a MOV file.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="change-shortcut">How do I change the screenshot shortcut on a Mac?</h3>
+                <p>
+                  Open System Settings, then Keyboard, then Keyboard Shortcuts, and click Screenshots in the sidebar. Pick the shortcut you want to change and press the new keys.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="full-page-faq">Can I take a full-page screenshot on a Mac?</h3>
+                <p>
+                  Built-in Mac tools cannot capture a scrolling page. Use Chrome DevTools, or ClipSnap for a full page in one click.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="purple-cta-banner">
+            <span class="cta-pill-white">ClipSnap AI for Chrome</span>
+            <h2 id="final-thoughts">Final Thoughts</h2>
+            <p class="final-thoughts-copy">
+              Key takeaways: Command-Shift-3 for the whole screen, Command-Shift-4 for a part, Command-Shift-4 then Space for one window, Command-Shift-5 for the toolbar and recording, and ClipSnap when you need a full page. Wrapping up, the keys to remember are the three you will use every day, and the rest are one more key away. More methods live in our
+              <a class="banner-inline-link" href="/guides/">screenshot guides</a>.
+            </p>
+            <p class="final-thoughts-copy">
+              Now you know how to take a screenshot on mac seven ways, from a quick full-screen capture to a full scrolling page. Start with Command-Shift-3 for everyday captures, use Command-Shift-4 when you need only part of the screen, and add ClipSnap when the built-in tools stop short.
+            </p>
+            <div class="cta-actions">
+              <a
+                class="btn btn-white btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+            <p class="cta-meta">
+              <a class="banner-inline-link" href="/guides/">Back to Screenshot Guides</a>
+              &middot;
+              <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

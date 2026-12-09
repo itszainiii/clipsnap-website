@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Text to Image: Annotate Screenshots Free Online</title>
+  <meta name="description" content="Add text to image with ClipSnap AI: capture a screenshot, write on it in the editor, and export it in one click. No account, no download, nothing uploaded.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guide-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Add Text to Image</span>
+        </nav>
+
+        <div class="guide-hero-grid">
+          <div class="guide-hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>Built-in &amp; Web Image Editor</span>
+            </div>
+
+            <h1 class="guide-hero-title">Add Text to Image: Write on Screenshots and Photos Free</h1>
+
+            <p class="hero-description">
+              Add text to image means putting words on top of a picture: a caption on a screenshot, a label on a bug report, a title on a social post. ClipSnap AI does it two ways: the Chrome extension captures a screenshot and opens it in the editor, and the free tool on this site lets you write on any image you upload, paste or drop. Both are free, need no account and no download, and neither uploads your image anywhere.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="/tools/screenshot-editor.html">
+                <span>Open Free Screenshot Editor</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-hero-media">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">ClipSnap AI Screenshot Editor</span>
+              </div>
+              <figure class="guide-figure guide-figure--hero">
+                <img
+                  src="../assets/03-editor-light-ai.png"
+                  alt="ClipSnap AI built-in screenshot editor with annotation tools and text options"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-toc-card">
+          <p class="guide-toc-label">Quick overview</p>
+          <p class="guide-intro-lead">
+            The fastest way is the extension: capture, write, export. The six steps below take under a minute, and the same result is free on the web with no install.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted guide-article-section">
+      <div class="container">
+        <div class="guide-article-wrap">
+          <article class="guide-card">
+            <h2 id="what-it-means">What Add Text to Image Means</h2>
+            <p>
+              Adding text to an image puts a caption, a label, a callout or a title on top of a photo or a screenshot. The words sit on the picture as a separate editable layer, so you can move them, resize them and change the font, size and color after you type them. If you searched for a text adder to image, this is the same job: add text to image is the phrase the search results use, and the editor does exactly that.
+            </p>
+            <p>
+              People add text to images to label, explain, caption, watermark and joke. A support agent labels the broken button in a bug report. A teacher numbers the steps in a tutorial screenshot. A creator puts a quote on a photo for social media. A meme needs top and bottom caption text, and a watermark is just a small caption that says who made the image.
+            </p>
+            <p>
+              What kind of text can you add to a photo? Any short words that explain the picture: a title, a label, a quote, a price, a warning, a name, or a callout that points at one part of the image. Long paragraphs do not belong on a picture, because nobody reads them there, so keep the words short and let the picture do the rest. Add text to image works best with a few words, not a paragraph.
+            </p>
+
+            <h3 id="baked-in-text">Baked-In Text Cannot Be Edited</h3>
+            <p>
+              Adding new text is not the same as editing text that is already in an image. Once words are flattened into the pixels, they are part of the picture, and no tool can edit them directly. A Reddit thread on r/photoshop answers this exact question, and the top answers all say the same thing: the text is baked in, so you either retype it from scratch or cover it first.
+            </p>
+            <p>
+              The thread suggests Photoshop Type with Match Font, the Character panel, and Smart Objects with Gaussian Blur to cover the old words, and it notes that Canva is not free for this job. Evernote FAQ gives the same answer for its own tool: it cannot change existing text in an image. ScreenPal FAQ asks the same question, can I edit existing text on a photo, and the answer is the same.
+            </p>
+            <p>
+              The honest workaround is simple: cover the old words with solid redact or blur, then add new text on top. That is the only way to change words that are already baked into an image, and it works in every editor, including the free one on this site.
+            </p>
+
+            <h3 id="ai-regeneration">AI Regeneration Is a Different Job</h3>
+            <p>
+              A second confusion comes from AI tools. Magic Hour AI offers an add text to image tool, and its page explains how add text to image works on its site: upload an image, describe your edit with a prompt, and download your image. The AI then redraws the whole image with the words baked in, using frontier models to edit your image, including GPT Image, Nano Banana, Flux Kontext and Seedream.
+            </p>
+            <p>
+              That is prompt-based regeneration, not manual text placement. The AI decides the font, the size, the color and the position, and it can change the rest of the picture while it works. Its examples of what you can create show the same idea: remove someone from a photo, create a product campaign photo, redesign this room, and change this outfit. Those are image edits, not text edits.
+            </p>
+            <p>
+              Magic Hour AI also shows Checking today limit on its tool, so the free use is daily-limit gated, even though the title says Free AI Tool, No Sign Up. If you want exact words in an exact spot, in an exact font, you need a text overlay, not a prompt. That is the job this page covers.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="six-steps">Add Text to a Screenshot in Six Steps</h2>
+            <p>
+              The extension path is the fastest way to add text to image on a screenshot, because there is nothing to upload: the capture already lives in your browser.
+            </p>
+            <ol>
+              <li>
+                Step 1: capture it. Click the ClipSnap icon and pick a selected area, the visible page, or the
+                <a class="inline-link" href="/full-page-screenshot">full page screenshot</a>,
+                or press Ctrl+Shift+S, Ctrl+Shift+V or Ctrl+Shift+F.
+              </li>
+              <li>
+                Step 2: open it in the editor. The capture opens in the editor, where every annotation tool is ready, and the text you add sits on top of the image as its own layer.
+              </li>
+              <li>
+                Step 3: pick the Text tool and click where the text goes. Click once on the spot, and a text box appears there.
+              </li>
+              <li>
+                Step 4: type, then set the font, size and color. Style, rotate and resize text however you want, and adjust your text look until it reads clearly. Stylize with fonts and colors, and customize photos even further with the image editor.
+              </li>
+              <li>
+                Step 5: drag to move it, and drag a corner to resize it. The text stays editable, so you can fix a typo or move a label after you place it.
+              </li>
+              <li>
+                Step 6: save and export it. Save and share images as PNG, JPEG or WebP, and the finished screenshot is ready to send.
+              </li>
+            </ol>
+            <p>
+              Add text to image with ClipSnap takes under a minute, because the capture already lives in your browser and the editor needs no upload. The words you type stay editable until you export, so a fix is one click, not a redo.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/05-editor-light-ai-insight.png"
+                alt="ClipSnap AI light editor workspace showing annotation toolbar and insight controls"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="web-editor">Use the Free Editor on This Site</h2>
+            <p>
+              If you do not want to install anything, the free editor on this site does the same job in the browser. Open the tool at
+              <a class="inline-link" href="/tools/screenshot-editor.html">Screenshot Editor</a>,
+              upload a picture, paste one from the clipboard, or drag and drop it onto the page. The editor opens the image, and you can write on it right away.
+            </p>
+            <p>
+              The editor runs Fabric.js, an open-source JavaScript canvas library, entirely in your browser. That matters for two reasons: nothing is uploaded, so the picture never leaves your device, and there is no account, no API key and no daily cap to hit.
+            </p>
+            <p>
+              The Text tool sits next to arrows, shapes, blur, pixelate, solid redact, crop, undo and redo, and you export the result as PNG, JPEG or WebP. That is the whole workflow to add text to image in the browser: open, write, export. After you edit, you can read the text back out with the
+              <a class="inline-link" href="/image-to-text">image to text</a>
+              tool on this site. Transparent PNG images work the same way, with the text sitting on top of the transparent areas.
+            </p>
+            <p>
+              Picfont is the oldest page in the top 12 for add text to image, and it works the same way: choose a picture from your computer, or create a picture instantly, or start a design with a random image. Its page asks what are the options and features, and the answer is curved text, transparency, rotation, glow, gradient and textures, with uploads capped at 6 MB for PNG, JPEG and GIF. It has offered the same tool since 2008, and it shows a desktop version with a link to a device version.
+            </p>
+
+            <figure class="guide-figure">
+              <img
+                src="../assets/tool-screenshot-editor-preview.png"
+                alt="Free online Screenshot Editor tool with text, shapes, arrows, blur, and export controls"
+                loading="lazy"
+              >
+            </figure>
+
+            <h3 id="what-free-means">What Free Means Here</h3>
+            <p>
+              Free on this page means what it says. When you add text to image here, there is no hidden cost, no trial, no daily quota, no watermark and no account.
+            </p>
+            <p>
+              Compare that with the tools at the top of the search results. Watermarkly promises no hidden fees, no sign-up requirements and no watermarks, but its FAQ admits the free version is capped at 1 photo at a time and 5 photos per day, and only 12 of its 926 fonts are free. Its page shows Trustpilot 4.9 from 2,411 reviews, and the 926 fonts figure is the same claim its sister site Visual Watermark makes, so it reads as shared marketing copy, not an independently verified count.
+            </p>
+            <p>
+              Visual Watermark calls itself a better way to add text to a photo, and free, private, and easy to use, but its page carries a FREE EDITION, Buy, Activate footer strip, which is a freemium upsell, not an unconditionally free tool. Kapwing needs a free account before you can use it, and ScreenPal needs a desktop download. Evernote funnels its tool toward a signup, and its FAQ discloses the limits: 100 MB maximum, JPG, JPEG, PNG and WEBP only with no SVG, one image at a time, desktop browsers only, and no offline use.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="more-than-text">More Than Text: Arrows, Shapes and the Privacy Trio</h2>
+            <p>
+              Text is the tool most people open the editor for, but a screenshot usually needs more than words. This kind of screenshot markup is what the editor is built for. The tools all work the same way: add text to image first, then point at it with an arrow, so the reader sees the words and the target together.
+            </p>
+            <ul>
+              <li>Arrows point at the exact button, field or error you mean.</li>
+              <li>Rectangles and circles frame the part of the screen that matters.</li>
+              <li>Lines underline a row, connect a label to its target, or split a layout.</li>
+              <li>Pencil and freehand draw a quick circle around anything, the way you would with a pen.</li>
+              <li>Highlight marks a line of text the way a marker would, without covering it.</li>
+              <li>Numbered callouts turn a tutorial screenshot into steps the reader can follow in order.</li>
+            </ul>
+            <p>
+              To annotate a screenshot well, put the words down first and the arrow second, so each label lands on the thing it names. The annotation tools all stay editable until you export, so you can move a label without redrawing the arrow.
+            </p>
+
+            <h3 id="blur-pixelate-redact">Blur, Pixelate or Solid Redact: Which One Hides Text</h3>
+            <p>
+              The privacy trio hides what should not be seen, and the three tools are not the same. Blur softens the area, so shapes fade but edges stay faintly visible. Pixelate breaks the area into blocks, so the words become unreadable chunks. Solid redact covers the area with a solid color, so nothing shows through at all.
+            </p>
+            <p>
+              Use blur for faces and backgrounds, where softening is enough. Use pixelate for names and numbers you want unreadable but still visibly hidden. Use solid redact for anything sensitive: passwords, keys, addresses, ID numbers and personal data.
+            </p>
+            <p>
+              The honest rule is that blur alone may not fully hide text, so never rely on light blur for a password or a key. Increase the blur strength, switch to pixelate, or cover it with solid redact instead.
+            </p>
+            <p>
+              ScreenPal makes this contrast easy to see. Its free screenshots and image editing include text, shapes, highlight, numbered steps, freehand and crop and resize, but blur is a paid upgrade: the page says to upgrade for advanced screenshots and image editing, and blur sections of your image is listed under the upgrade. ClipSnap gives you blur, pixelate and solid redact free, in the browser, with no download.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="readable-text">Make the Text Easy to Read</h2>
+            <p>
+              Adding text is easy, and making it readable is the real skill. The design rules below apply every time you add text to image, and they come from the designer guides in the top 12, especially Visual Watermark guide on how to add text to a photo like a designer.
+            </p>
+            <p>
+              Choose a font that fits the image. A clean sans-serif suits a screenshot or a bug report, a serif suits a quote on a photo, and a playful font suits a meme. One font per image is enough, and two at most, because every extra font makes the picture noisier.
+            </p>
+            <p>
+              Find the right size and placement before you worry about color. The text must be big enough to read at the size the image will be seen, so check it at 100 percent before you export, not zoomed in. Put it where the picture is quiet, a plain sky, a blank wall, an empty margin, and keep it away from faces and the busiest detail.
+            </p>
+            <p>
+              Use color with intention, and make your text easy to read above all else. Dark text on a light area and light text on a dark area both work, and the test is simple: if you squint and the words vanish, the contrast is too low. Style your text the way you want, but keep the contrast high, because a pretty color nobody can read is a failed caption.
+            </p>
+            <p>
+              When the background is busy everywhere, do not fight it. Add a solid background behind the words, or an outline or a shadow, or a highlight strip under the text. Any of the three lifts the words off the picture, and moving the text to a quieter area works just as well.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="everyday-uses">Where Adding Text Helps Every Day</h2>
+            <p>
+              The same five minutes of work lets you add text to image for a bug report, a tutorial, a post, or a meme. The use cases below are the ones the top 12 pages show again and again.
+            </p>
+            <ul>
+              <li>Bug reports: label the broken element, circle the error, and write what should happen instead, so the developer sees it in one picture.</li>
+              <li>Tutorials and how-tos: number the steps on the screenshot, so the reader follows the picture instead of hunting through paragraphs.</li>
+              <li>Social media: add a caption, a quote or a title to a photo, and the post explains itself before anyone reads the caption.</li>
+              <li>Feedback and markup: annotate a design or a screenshot for a colleague, and point at exactly what to change. You can annotate a product image with text the same way, circling the flaw and naming the fix.</li>
+              <li>Memes: top and bottom caption text, bold and short, with white letters and a dark outline on a busy photo.</li>
+              <li>Web graphics, marketing images and design files: put the price, the offer or the headline on the image itself, so it survives being shared without its caption.</li>
+              <li>Documentation: label the buttons and fields in a manual or a guide, so a new user never has to guess which one to click.</li>
+              <li>Watermarking: add a small caption with your name or your site, so a shared image still says who made it. Evernote FAQ asks how to add a watermark to an image, and a text caption is the simple answer.</li>
+              <li>Google Docs is different: it asks how to add text under an image in Google Docs, and the answer is that Docs puts the words under the picture as a caption in the document, not on the picture itself. If you need the words on the image, edit the image first, then insert it.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="comparison">ClipSnap vs Other Text Tools</h2>
+            <p>
+              The table below compares ClipSnap with the tools people actually find when they search add text to image. No top-12 page has a comparison table, so this one is the first: free, no account, no download, blur and redact free, and screenshot capture built in.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tool</th>
+                      <th scope="col">Free</th>
+                      <th scope="col">Account</th>
+                      <th scope="col">Download</th>
+                      <th scope="col">Blur and redact free</th>
+                      <th scope="col">Screenshot capture built in</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ClipSnap AI</strong></td>
+                      <td>Free</td>
+                      <td>No</td>
+                      <td>No</td>
+                      <td>Yes</td>
+                      <td>Yes</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Photoshop</strong></td>
+                      <td>Paid subscription</td>
+                      <td>Yes</td>
+                      <td>Yes</td>
+                      <td>Yes paid</td>
+                      <td>No</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Kapwing</strong></td>
+                      <td>Free with account</td>
+                      <td>Yes</td>
+                      <td>No</td>
+                      <td>Not stated</td>
+                      <td>No</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ScreenPal</strong></td>
+                      <td>Free text blur paid</td>
+                      <td>Not stated</td>
+                      <td>Yes desktop app</td>
+                      <td>No blur is paid</td>
+                      <td>Yes</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Watermarkly</strong></td>
+                      <td>Free with caps</td>
+                      <td>No</td>
+                      <td>No</td>
+                      <td>Not offered</td>
+                      <td>No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p>
+              The table is the short version: only ClipSnap lets you add text to image for free, in the browser, with blur and redact included and the screenshot capture built in.
+            </p>
+
+            <h3 id="photoshop">Photoshop: the Paid Tutorial</h3>
+            <p>
+              Adobe page teaches how to add text to an image in Photoshop, in six numbered steps: open the image, pick the Type tool, drag a text box, type, move and resize, then style it in the Contextual Task Bar. The tutorial itself is correct, and it teaches one skill at a time, but Photoshop is a paid subscription, so it is not a free way to add text to image. The page offers a transcript you can view, and it lists related tutorials to try with Photoshop. It ends by asking whether the tutorial was helpful.
+            </p>
+
+            <h3 id="kapwing-magic-hour">Kapwing and Magic Hour: Video and AI</h3>
+            <p>
+              Kapwing page is a stale ranking. Its title and snippet still say Add Text To Image Online, Write On Photos For Free, but the live page is headed Put text on video, completely online, with steps to upload a video, add text, and edit and export. Its FAQ asks how do I add text to a video for free, how do I add text to a video meme, and how do I add text to a video on mobile, and the page says it is accessible to anyone with a free account. Kapwing says it is already transforming video creation across industries, but the image tool the search result promises is effectively gone.
+            </p>
+            <p>
+              Magic Hour AI is the other stale promise. Its title says Free AI Tool, No Sign Up, but the tool shows Checking today limit, and the work is prompt-based regeneration, not text placement. Upload an image, describe your edit with a prompt, and download your image: that is how add text to image works on Magic Hour, and the AI redraws the picture while it works. Its examples of what you can create include remove someone from a photo, create a product campaign photo, redesign this room, and change this outfit, and its model list promises you can edit images with top AI models and use frontier models to edit your image.
+            </p>
+
+            <h3 id="screenpal">ScreenPal: Free Text, Paid Blur</h3>
+            <p>
+              ScreenPal is the only screenshot tool in the top 12, and its page is titled Add text to photos, images and pictures with ScreenPal. Its how-to is How to add text to a picture, in three steps: import images, type your text, and stylize and customize. It promises you can enhance your images by adding text, stylize with fonts and colors, customize photos even further with our image editor, and save and share images when you are done.
+            </p>
+            <p>
+              Its FAQ asks what is the best tool to add text to photos, why choose ScreenPal to add text to photos, what kind of photos can I add text to, how to add text to photos with ScreenPal, and can I edit existing text on a photo. The honest catch is the download: the free tool is a desktop app, not a browser tool, and blur is a paid upgrade. ScreenPal use cases are social media, web graphics, memes, marketing images, design files and documentation, which are the same jobs ClipSnap editor handles in the browser.
+            </p>
+
+            <h3 id="watermarkly-visual-watermark">Watermarkly and Visual Watermark: Free With Caps</h3>
+            <p>
+              Watermarkly promises you can style text on an image however you want, and style, rotate and resize text however you want. You can adjust your text look, add a text overlay, and add text to a photo in seconds, with an optional step to add a logo to a photo. Its how-to is titled how to add text to a photo online with Watermarkly, and its buying guide is how to choose the best app to add text to an image. The page answers what Watermarkly offers, and its FAQ asks is adding text to a photo free, can I add text to a photo on my phone, which app can add text to a photo, and does Watermarkly add a watermark to your images.
+            </p>
+            <p>
+              Visual Watermark offers a better way to add text to a photo, lets you style your text the way you want, and calls itself free, private, and easy to use. Its designer guide, how to add text to a photo like a designer, says choose a font that fits the image, make your text easy to read, use color with intention, and find the right size and placement. Its FAQ asks how to add text to an image for free, can I add more than one text block to the same image, how do I add text to a screenshot online, what kind of text can I add to a photo, and can I download the result without a watermark.
+            </p>
+
+            <h3 id="evernote">Evernote: a Tool Behind a Signup</h3>
+            <p>
+              Evernote page is headed Add Text to Your Images Effortlessly Online, and its banner promises unlimited access to all our tools. Its FAQ is the longest on page 1, with 15 questions: how do I add text to an image, can I create a text overlay on an image, how to add a watermark to an image, can I add text to a transparent image, how do I add text under an image in Google Docs, how to add stylish text to an image, can I annotate a product image with text, can I add text to a meme, does it support SVG files, what is the file size limit, can I use it on my phone, can I add text to multiple images at once, can I use it offline, can I change existing text on an image, and can I save to Evernote.
+            </p>
+            <p>
+              The limits the FAQ discloses are the useful part: 100 MB maximum, JPG, JPEG, PNG and WEBP only with no SVG, one image at a time, desktop browsers only, and no offline use. The page also shows its ratings, 4.4 on G2 from 2,100+ reviews, 4.4 on Capterra from 8,200+, 4.4 on the App Store from 73,000+, with 248M registered users and 5B notes created. Free here means a funnel to a signup, not a tool you can just open.
+            </p>
+
+            <h3 id="mobile-and-matlab">Mobile Apps and MATLAB: the Rest of the Top 12</h3>
+            <p>
+              The two app listings in the top 12 are mobile-only. Pic Text Editor on Google Play has 3.8 stars from 3.87K reviews and 500K+ downloads, and its about this app section lists fonts, text styles, quotes, stickers, a background eraser and photo effects. Its data safety section and its ratings and reviews sit next to app support links and similar apps on the same page, and the listing admits it contains ads and in-app purchases. Text Art on the App Store is smaller: 4.6 stars from 19 ratings, 20 MB, free, and iOS-only.
+            </p>
+            <p>
+              MATLAB Answers ranks seventh even though it answers a programming question, not a consumer one. The accepted answer uses insertText(), and two more answers follow it, with one warning that x and y are reversed in the accepted code sample. See also the MATLAB documentation for the full function reference, because a code answer is the wrong tool for anyone who just wants words on a photo.
+            </p>
+          </article>
+
+          <article class="guide-card guide-card--featured">
+            <h2 id="troubleshooting">When the Text Looks Wrong</h2>
+            <p>
+              Most problems with add text to image have one of four causes, and each has a fix. Work through them in order before you blame the tool.
+            </p>
+
+            <h3 id="text-too-small">Text Too Small</h3>
+            <p>
+              Increase the font size, or zoom the canvas in before you place the text. A caption that looks fine zoomed in can vanish at full size, so check it at 100 percent before you export. Small text is the most common mistake when you add text to image on a screenshot.
+            </p>
+
+            <h3 id="wrong-size-export">Wrong Font Size at Export</h3>
+            <p>
+              Check the size at 100 percent before you export, because the editor shows the image at whatever zoom fits your screen. A font that looks right at 50 percent zoom can print tiny on the finished image.
+            </p>
+
+            <h3 id="busy-backgrounds">Text Over Busy Backgrounds</h3>
+            <p>
+              A solid panel, an outline, or a highlight strip lifts the words off a busy picture. Move the text to a quieter area of the image, or raise the contrast between the letters and what sits behind them.
+            </p>
+
+            <h3 id="blur-not-hiding">Blur That Does Not Hide Text</h3>
+            <p>
+              If the words still show through a blur, the blur is too light for the job. Pick pixelate or solid redact instead, because both hide letters completely at any strength.
+            </p>
+
+            <figure class="guide-figure">
+              <img
+                src="../assets/09-gallery.png"
+                alt="ClipSnap AI local-first gallery storing edited and annotated screenshots"
+                loading="lazy"
+              >
+            </figure>
+            <div class="guide-cta-inline">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <div class="guide-faq-grid">
+              <div class="guide-faq-card">
+                <h3 id="faq-free">1. How do I add text to an image for free?</h3>
+                <p>
+                  It is free. Both the extension editor and the free tool on this site add text to image for free, with no paid plan and no trial that ends. There is no account to create and no image uploaded anywhere.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-screenshot">2. How do I add text to a screenshot with ClipSnap?</h3>
+                <p>
+                  Capture the screenshot with ClipSnap, open it in the editor, and use the Text tool. The six steps above walk through it in order.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-phone">3. Can I add text to a screenshot on my phone?</h3>
+                <p>
+                  The extension itself runs on desktop Chrome. For a screenshot on your phone, open the free editor in your phone browser, upload the screenshot, and add the text there. You export the finished image the same way as on a desktop.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-formats">4. How do I add text to a JPEG, PNG or WebP image?</h3>
+                <p>
+                  Upload the JPEG, PNG or WebP file to the free editor, or paste it from the clipboard. The editor opens all three formats, and you export the result as PNG, JPEG or WebP.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-style">5. Can I change the font, size and color of the text?</h3>
+                <p>
+                  Yes. Click the text, then set the font, size and color in the controls. You can also rotate it and drag it to a new spot after you type it.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-multiple">6. Can I add more than one text box?</h3>
+                <p>
+                  Yes. Click the Text tool again and click somewhere else to start a second text block. Each block stays editable on its own, so you can move one without moving the other.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-existing-text">7. Can I edit text that is already in an image?</h3>
+                <p>
+                  No. Once text is flattened into an image it is part of the pixels, and no tool can edit it directly. Cover the old words with solid redact or blur, then add text to image on top of it.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-privacy-trio">8. What is the difference between blur, pixelate and solid redact?</h3>
+                <p>
+                  Blur softens the area, pixelate breaks it into blocks, and solid redact covers it with a solid color. Blur and pixelate can still leak shapes at low strength, so solid redact is the safe choice for passwords, keys and personal data.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-watermark">9. Does ClipSnap add a watermark?</h3>
+                <p>
+                  No. ClipSnap adds no watermark to your screenshots or exports, and the free editor has no watermark either. The export is clean, and there is no paid tier that removes one.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-no-download">10. Can I add text to an image without downloading an app?</h3>
+                <p>
+                  Yes. The free editor runs in your browser, so there is nothing to install. Upload, paste or drag in an image, add the text, and export it. ScreenPal, by contrast, needs a desktop download before you can write anything.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-size-limit">11. What is the file size limit?</h3>
+                <p>
+                  There is no server-side limit, because the editor uploads nothing: the image stays in your browser. The practical limit is your browser memory, so very large images may feel slow on old machines. Evernote, by contrast, caps uploads at 100 MB.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-meme">12. Can I add text to a meme?</h3>
+                <p>
+                  Yes. Add a text box at the top and one at the bottom, pick a bold font, and keep the words short. Memes work best with high contrast, white text with a dark outline on a busy photo.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-hard-to-read">13. Why is my text hard to read, and how do I fix it?</h3>
+                <p>
+                  Three things fix it: a bigger font size, stronger contrast, and a quieter spot. Check the size at 100 percent before you export, add a solid background or outline behind the words, or move the text to a plainer part of the image.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="purple-cta-banner">
+            <span class="cta-pill-white">ClipSnap AI for Chrome</span>
+            <h2 id="final-thoughts">Final Thoughts</h2>
+            <p class="final-thoughts-copy">
+              Start with the clearest screenshot you have, write the words that explain it, and export. Add text to image with ClipSnap is free, local, and one click from the capture, and the
+              <a class="banner-inline-link" href="/guides/">screenshot guides</a>
+              cover Windows, Mac and Chromebook in detail.
+            </p>
+            <div class="cta-actions">
+              <a
+                class="btn btn-white btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+            <p class="cta-meta">
+              <a class="banner-inline-link" href="/tools/screenshot-editor.html">Open Web Screenshot Editor</a>
+              &middot;
+              <a class="banner-inline-link" href="/guides/">Back to Screenshot Guides</a>
+              &middot;
+              <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

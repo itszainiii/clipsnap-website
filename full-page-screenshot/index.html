@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Page Screenshot: Capture the Whole Page in Chrome</title>
+  <meta name="description" content="Full page screenshot in one click with ClipSnap AI: capture any webpage, edit it, and save it as PNG, JPG or WebP. Free, no account, no key.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guide-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Full Page Screenshot</span>
+        </nav>
+
+        <div class="guide-hero-grid">
+          <div class="guide-hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>One-Click Chrome Feature</span>
+            </div>
+
+            <h1 class="guide-hero-title">Full Page Screenshot: Capture Any Webpage in One Click</h1>
+
+            <p class="hero-description">
+              A full page screenshot is one image of an entire webpage, top to bottom, including everything below the fold. ClipSnap AI takes one in a single click: open any page, press Ctrl+Shift+F, and the extension scrolls the page, stitches it into one image, and opens it in the editor. It is free, needs no account and no API key, and the capture never leaves your device.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="/tools/screenshot-editor.html">
+                <span>Open Free Screenshot Editor</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-hero-media">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">ClipSnap AI Full Page Capture</span>
+              </div>
+              <figure class="guide-figure guide-figure--hero">
+                <img
+                  src="../assets/clipsnap-full-page-windows.png"
+                  alt="ClipSnap AI capturing a full page screenshot in Chrome in one click"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-toc-card">
+          <p class="guide-toc-label">Capture modes overview</p>
+          <p class="guide-intro-lead">
+            The three capture modes differ in one thing: how much of the page they save. A visible page saves only what is on your screen, a selected area saves a region you drag, and a full page screenshot saves the whole page, top to bottom. The capture modes compared table below shows all three side by side, with what each one is best for and what it misses.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted guide-article-section">
+      <div class="container">
+        <div class="guide-article-wrap">
+          <article class="guide-card">
+            <h2 id="what-is-full-page">What Is a Full Page Capture?</h2>
+            <p>
+              Full page screenshot tools fall into three groups: browser extensions, built-in browser commands, and cloud tools that capture a URL for you. All three do the same job, which is to save the whole page as one image instead of only the part on your screen.
+            </p>
+            <p>
+              The problem is simple: you need a long screenshot of a page that does not fit on one screen. A normal screenshot saves only the visible area, so a long article, a full receipt or a whole design ends up cut off. A scrolling screenshot is the same idea under a different name, mostly on phones, where the system scrolls and joins the parts for you.
+            </p>
+            <p>
+              People use full page captures for design reviews, bug reports, documentation, archiving a page, sharing a whole article or receipt, and QA and client sign-off. Designers and agencies check a layout top to bottom, QA and development teams attach a whole page to a ticket, and marketing and SEO professionals keep a record of a page before it changes.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="capture-modes">Full Page vs Visible Page vs Selected Area</h2>
+            <p>
+              Full page screenshot captures save the whole page, top to bottom, in one image. A visible page capture saves only what fits on your screen right now, and a selected area capture saves a region you drag with the mouse. Pick the mode that matches the job, not the biggest one every time.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Mode</th>
+                      <th scope="col">What it saves</th>
+                      <th scope="col">Best for</th>
+                      <th scope="col">What it misses</th>
+                      <th scope="col">File size</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Full page</strong></td>
+                      <td>The entire page, top to bottom</td>
+                      <td>Design reviews, bug reports, archiving</td>
+                      <td>Nothing on the page</td>
+                      <td>Largest</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Visible page</strong></td>
+                      <td>Only what is on screen</td>
+                      <td>A quick share of what you see</td>
+                      <td>Everything below the fold</td>
+                      <td>Small</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Selected area</strong></td>
+                      <td>A region you drag</td>
+                      <td>One chart, one form, one error</td>
+                      <td>The rest of the page</td>
+                      <td>Smallest</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p>
+              Urlbox calls its approach intelligent page stitching: its stitch engine scrolls, captures and joins the parts, and it compares that engine with native browser capture, which renders the page at full height in one go. Both give you one long screenshot of the entire webpage. Pixel-perfect accuracy at any resolution is the promise both sides make, and both are right on an ordinary page: the differences show up on very long pages, lazy images and sticky headers, which the troubleshooting section below covers.
+            </p>
+            <p>
+              ClipSnap offers all three modes in one extension. Press Ctrl+Shift+F for the full page, Ctrl+Shift+V for the visible page, or Ctrl+Shift+S for a selected area, and the capture lands in the editor in seconds.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="chrome-devtools">How to Take a Full Page Screenshot in Chrome</h2>
+            <p>
+              Chrome has a built-in way to take one, with no extension to install. Chrome's built-in full page screenshot command lives inside DevTools, and it takes five steps.
+            </p>
+            <ol>
+              <li>Open the page you want to capture in Chrome, and scroll to the bottom once so lazy images load.</li>
+              <li>Open DevTools with Ctrl+Shift+I on Windows and Linux, or Cmd+Option+I on a Mac.</li>
+              <li>Open the Command Menu with Ctrl+Shift+P on Windows and Linux, or Cmd+Shift+P on a Mac.</li>
+              <li>Type screenshot and choose Capture full size screenshot from the list.</li>
+              <li>Chrome saves the PNG to your Downloads folder.</li>
+            </ol>
+
+            <figure class="guide-figure">
+              <img
+                src="../assets/chrome-devtools-full-page-command.png"
+                alt="Chrome DevTools Command Menu open with Capture full size screenshot command listed"
+                loading="lazy"
+              >
+            </figure>
+
+            <p>
+              The full page screenshot lands in your Downloads folder as a PNG, named after the site. It saves a PNG only, with no crop, annotation or PDF export, and it captures the page as loaded, including logged-in pages.
+            </p>
+            <p>
+              One error shows up in rival guides again and again: they present the device toolbar as required before the command. It is not. The command works without it, and the toolbar is only needed when you want a custom size or a phone-width capture.
+            </p>
+            <p>
+              Chrome's own full-size screenshot command comes to the rescue when you cannot install anything, and the steps above are the whole method. The steps match the guide on Zapier, except for the device toolbar step, which that guide presents as required. You can also take a full page screenshot with a custom size: open the device toolbar with Ctrl+Shift+M, set the width you want, then run the same command from the Command Menu.
+            </p>
+
+            <h3 id="other-browsers">Take a Full Page Capture in Other Browsers</h3>
+            <p>
+              Edge, Firefox and Safari each have their own route, and Arc and Brave follow the same Chromium path as Chrome. Microsoft Edge has Web capture in the menu, with a Capture full page option that opens the result in a small editor where you can draw on it. Firefox has a screenshot tool in the address bar menu and in DevTools: choose Save full page, and it downloads a PNG.
+            </p>
+            <p>
+              Safari has no one-click full page image button, so the reliable route is File, then Export as PDF, which saves the whole page as a document. Arc and Brave run the same DevTools command as Chrome, with the same keys.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="three-steps">Take a Full Page Capture in Three Steps With ClipSnap</h2>
+            <p>
+              A full page screenshot in Chrome takes three steps with ClipSnap. First, install ClipSnap AI from the Chrome Web Store. It is free, and there is no account to create and no API key to paste.
+            </p>
+            <ol>
+              <li>Step 1: choose Full Page. Click the ClipSnap icon in the toolbar and pick Full page, or press Ctrl+Shift+F.</li>
+              <li>Step 2: mark it up. The capture opens in the editor, where arrows, text and blur are ready.</li>
+              <li>Step 3: export your way. Save it as PNG, JPEG or WebP, or copy it to the clipboard.</li>
+            </ol>
+            <p>
+              Every full page screenshot opens in the editor, so nothing extra is needed to fix it up. The capture runs on the page as you see it, including logged-in pages, and nothing is uploaded just by capturing it.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="edit-annotate">Edit and Annotate the Capture</h2>
+            <p>
+              The editor is where a full page screenshot becomes useful. It gives you arrows, lines, rectangles, circles, a pencil, highlights and text, plus blur and pixelate for anything private. Crop and resize shape the image, and undo and redo forgive mistakes.
+            </p>
+            <p>
+              Blur is baked into the exported file, so what you hide stays hidden. You can frame it for a slide, a post or a client, then save the marked-up version in one click.
+            </p>
+            <p>
+              The gap in the market is the editor, not the capture. GoFullPage captures for free, but its editor sits behind Premium at $12 a year. FireShot captures for free too, but its editor and smart annotations are Pro features at $39.95 a year.
+            </p>
+            <p>
+              ClipSnap edits free, with the whole editor open from the first install. For the same tools on the web, the
+              <a class="inline-link" href="/tools/screenshot-editor.html">free screenshot editor</a>
+              on this site edits any image you upload.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/03-editor-light-ai.png"
+                alt="ClipSnap AI built-in screenshot editor with annotation tools and AI panel"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="save-export">Save and Export: PNG, JPEG or WebP</h2>
+            <p>
+              A full page screenshot saves as an image file, and the format you pick decides the size and the quality. PNG is lossless and best for text and design work, JPEG is smaller and best for photos, and WebP is the smallest of the three for the same quality.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Format</th>
+                      <th scope="col">Best for</th>
+                      <th scope="col">File size</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>PNG</strong></td>
+                      <td>Text, design, sharp lines</td>
+                      <td>Largest</td>
+                    </tr>
+                    <tr>
+                      <td><strong>JPEG</strong></td>
+                      <td>Photos, gradients</td>
+                      <td>Medium</td>
+                    </tr>
+                    <tr>
+                      <td><strong>WebP</strong></td>
+                      <td>Smallest files, modern browsers</td>
+                      <td>Smallest</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p>
+              Copy to clipboard is the fastest way out: paste the capture straight into ChatGPT, Claude, a coding agent, a document or a chat window, with no file to save first. If the capture holds text you need, the
+              <a class="inline-link" href="/tools/image-to-text.html">free OCR tool</a>
+              can turn images into text without installing anything.
+            </p>
+            <p>
+              ClipSnap does not export PDF, and the page states that plainly instead of hiding it. If you need a document, open the PNG in Chrome and use Print, then Save as PDF. GoFullPage exports PDF, with smart page splitting on its Premium plan, and FireShot offers advanced PDF export as a Pro feature.
+            </p>
+            <p>
+              The Full Page Screenshot extension exports PDF too. Urlbox advertises more than images, with eleven output formats across image, video, document and data groups.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/08-export-format.png"
+                alt="ClipSnap AI export dropdown showing PNG, JPEG and WebP formats"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="troubleshooting">When a Full Page Capture Goes Wrong</h2>
+            <p>
+              The hard parts of a long page are the same everywhere, and this section handles them one by one. What people say after the first long page is usually about the same three things: the header, the lazy images, and the file size.
+            </p>
+
+            <h3 id="too-long">Page Too Long or Cut Off</h3>
+            <p>
+              Very tall pages can hit browser image limits, so the capture stops short or comes out cut off. No vendor states one maximum screenshot size that holds everywhere, so treat any tall number on a sales page as marketing, not a fact. If a page is too long, capture it in two parts with the selected area mode, or capture the visible page in sections and stitch them by hand. DevTools renders the page at its full height in one go, so it is the better route for a single very tall page.
+            </p>
+
+            <h3 id="sticky-headers">Sticky Headers That Repeat</h3>
+            <p>
+              Scroll-and-stitch capture can repeat a fixed header or a cookie banner down the page, once per screen it photographs. DevTools full-size capture renders the page at its full height once, so a sticky header appears once instead of repeating. In ClipSnap, crop the repeated header out in the editor, or capture the visible page instead when the header is the only problem.
+            </p>
+
+            <h3 id="lazy-images">Lazy Images That Show as Grey Boxes</h3>
+            <p>
+              Images that load on scroll can come out grey or blank, because the capture passed them before they loaded. Scroll to the end of the page first and wait a second, so every lazy image loads before you capture. The capture scrolls the page as it works, which triggers lazy loading on most sites. If one image still shows grey, scroll to it, wait for it to load, then capture again.
+            </p>
+
+            <h3 id="login-pages">Login Pages and Private Content</h3>
+            <p>
+              Extensions capture the page as you see it, including logged-in content, because they run inside your browser on the loaded page. URL cloud tools fetch a public URL from a server, so they cannot reach a page behind a login, and they cannot see content that only exists after you sign in. Capturing alone sends nothing anywhere: nothing leaves your browser until you choose an AI action, and only the text or image you send is processed.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="comparison">Full Page Capture Tools Compared</h2>
+            <p>
+              The table below compares full page screenshot tools on the lines that matter, with Store figures as of December 2026: free capture, the editor, the price, and the size of the user base. GoFullPage is the biggest tool in the category, and the rest compete on what free really covers.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tool</th>
+                      <th scope="col">Free full page capture</th>
+                      <th scope="col">Editor</th>
+                      <th scope="col">Cost</th>
+                      <th scope="col">Users / Rating</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ClipSnap AI</strong></td>
+                      <td>Yes</td>
+                      <td>Free, full editor</td>
+                      <td>Free</td>
+                      <td>New listing, no ratings yet</td>
+                    </tr>
+                    <tr>
+                      <td><strong>GoFullPage</strong></td>
+                      <td>Yes</td>
+                      <td>Premium only</td>
+                      <td>Free, Premium $12 a year</td>
+                      <td>11M, 4.9, about 85,000 ratings</td>
+                    </tr>
+                    <tr>
+                      <td><strong>FireShot</strong></td>
+                      <td>Yes</td>
+                      <td>Pro, paid</td>
+                      <td>Free, Pro $39.95 a year</td>
+                      <td>3M, 4.8, about 53,000 ratings</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Full Page Screenshot</strong></td>
+                      <td>Yes</td>
+                      <td>Free markup</td>
+                      <td>Free, Pro from $19 a year</td>
+                      <td>100,000+, 4.9, 824 ratings</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Microlink</strong></td>
+                      <td>5 a day free</td>
+                      <td>No editor</td>
+                      <td>Free 5 a day, paid plans</td>
+                      <td>Cloud tool</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Urlbox</strong></td>
+                      <td>Free tool</td>
+                      <td>No editor</td>
+                      <td>Free tool, API paid</td>
+                      <td>Cloud tool</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3 id="cloud-tools">Cloud Tools That Capture by URL</h3>
+            <p>
+              Cloud tools work without an extension. Paste a URL and get the whole page in one image, from header to footer. The flow is the same on both: enter the URL, configure options, generate the capture, then download and share it. No extension, no install: 100% online and free, as Microlink puts it, and both promise blazing fast captures with zero ads and pixel-perfect accuracy at any resolution.
+            </p>
+            <p>
+              The free line is where the two differ from extensions. Is the entire website screenshot tool really free? Microlink's free tier allows 5 captures a day, so heavy use needs a paid plan, even though the same page says there are no hidden limits.
+            </p>
+            <p>
+              Microlink answers readers wondering how it delivers this quality for free: the tool runs on its screenshot API, the same system that serves paying customers. The quality of the screenshots depends on the render, and a login-walled or heavily interactive page will not come out right from a URL fetcher.
+            </p>
+            <p>
+              Urlbox answers the trust question with security and compliance built in: SOC 2 Type II attested, GDPR compliant, zero data retention, and bring your own storage or bring your own AI options. Need it at scale? Both cloud tools offer a screenshot API for bulk work, with fast CDN delivery, smart caching and a zero-config API.
+            </p>
+            <p>
+              Their documentation invites you to explore the full screenshot API reference with interactive examples and ready-to-use code snippets in several languages. Microlink also explains how caching works: repeat captures of the same URL come from its cache.
+            </p>
+            <p>
+              Microlink also promises to automate full-page captures at scale with no infrastructure to run: no servers to maintain, no load balancers, no paying for capacity you do not use. Urlbox calls its approach intelligent page stitching, and it compares its stitch engine with native browser capture.
+            </p>
+            <p>
+              Why choose a cloud tool at all? Because there is nothing to install, and the capture runs on a server instead of your machine. Why use Urlbox for full page screenshots? Its own page answers with distraction-free captures, pixel-perfect accuracy and responsive viewports.
+            </p>
+
+            <h3 id="gofullpage-fireshot">GoFullPage and FireShot: What Free Really Covers</h3>
+            <p>
+              GoFullPage calls its free tier GFP Free, and its paid tier is Go Premium at $12 a year. Its homepage opens with press logos under an As seen in heading and a section for what people are saying, with user quotes. If you capture pages for work every day, the paid tiers start to matter: Go Premium adds the editor, the URL and date stamp, and smart PDF splitting, while FireShot Pro at $39.95 a year adds its editor, smart annotations and advanced PDF export.
+            </p>
+            <p>
+              The Full Page Screenshot extension at fullpagescreenshotting.com is the closest direct rival: free capture with markup and export, 100,000+ users, a 4.9 rating from 824 ratings, and a Pro plan from $19 a year. GoFullPage's own FAQ warns that it cannot capture a PDF file open in Chrome, so that one job needs another tool.
+            </p>
+          </article>
+
+          <article class="guide-card guide-card--featured">
+            <h2 id="why-clipsnap">Why ClipSnap for Full Page Captures</h2>
+            <p>
+              A full page screenshot is only the start of the job. ClipSnap keeps the whole workflow free: capture, edit, organize, read and understand, all in one extension, with no account and no API key. Every capture goes into a searchable gallery on your device, with folders, tags and favorites, so you can find a shot weeks later instead of losing it in Downloads.
+            </p>
+            <p>
+              Built-in offline OCR reads the text in any screenshot in English, without uploading it anywhere. Then one click of AI turns that screenshot into a summary, an explanation, structured notes, a task list, or extracted links, and can translate the text. No other tool in this comparison gives you the editor, the gallery, the OCR and the AI together without asking for money. Full page screenshot guides for Chrome, Mac and phones are easy to find, and ClipSnap's own
+              <a class="inline-link" href="/guides/">screenshot guides</a>
+              cover Windows, Mac and Chromebook in detail.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/09-gallery.png"
+                alt="ClipSnap AI searchable local gallery with captures, folders and tags"
+                loading="lazy"
+              >
+            </figure>
+            <div class="guide-cta-inline">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <p>These are the questions people ask most about full page captures. Any question or issue not covered here can be answered from the guides linked above.</p>
+
+            <div class="guide-faq-list">
+              <div class="guide-faq-card">
+                <h3 id="faq-capture-chrome">How do I capture a whole page in Chrome?</h3>
+                <p>
+                  Open the page in Chrome, then open DevTools with Ctrl+Shift+I, open the Command Menu with Ctrl+Shift+P, type screenshot, and choose Capture full size screenshot. Chrome saves the whole page as a PNG in Downloads. For one click instead of five steps, install ClipSnap AI and press Ctrl+Shift+F.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-cost">Does full page capture cost anything in ClipSnap?</h3>
+                <p>
+                  No. Full page capture is free in ClipSnap AI, with no paid plan, no Pro tier and no trial that ends. The editor, the gallery, the offline OCR and the AI actions are free too.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-platforms">Does it work on Mac, Windows, and Chromebook?</h3>
+                <p>
+                  Yes. ClipSnap AI runs in Chrome on Mac, Windows and Chromebook, and the same shortcuts work on all three: Ctrl+Shift+F for the full page, Ctrl+Shift+V for the visible page, and Ctrl+Shift+S for a selected area. On a Mac, use Cmd instead of Ctrl.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-modes">Can I capture just part of a page, or only the visible area?</h3>
+                <p>
+                  Yes. ClipSnap offers all three modes: press Ctrl+Shift+S and drag to capture a selected area, or Ctrl+Shift+V to capture only the visible page. The DevTools command menu offers the same choices: Capture screenshot for the visible page, and Capture area screenshot for a region you drag.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-formats">What file formats can I save the capture in?</h3>
+                <p>
+                  ClipSnap saves PNG, JPEG and WebP, and you can copy the capture to the clipboard instead of saving a file. It does not export PDF. If you need a PDF, open the PNG in Chrome and use Print, then Save as PDF, or use GoFullPage or FireShot, which export PDF on their paid plans.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-cutoff">Why is my screenshot cut off, or why do images show as grey boxes?</h3>
+                <p>
+                  A cut-off capture usually means the page is very tall and hit a browser image limit, so capture it in parts with the selected area mode. Grey boxes are lazy images that had not loaded yet, so scroll to the end of the page first and wait a second before you capture.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-header">Why does the header repeat in my screenshot?</h3>
+                <p>
+                  A fixed header stays in place while the page scrolls, so a stitched capture can show it on every screen. DevTools renders the page at its full height in one go, so the header appears once. In ClipSnap, crop the repeated header out in the editor.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-login">Can I screenshot a page I am logged in to?</h3>
+                <p>
+                  Yes, with an extension or DevTools, because they capture the page as you see it in your browser, including logged-in content. URL cloud tools cannot do this, because they fetch a public URL from a server and cannot sign in as you.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-compare">How is ClipSnap different from GoFullPage and FireShot?</h3>
+                <p>
+                  ClipSnap is free with a full editor, a searchable gallery, offline OCR and seven AI actions, and it asks for no account and no API key. GoFullPage charges $12 a year for its editor, and FireShot charges $39.95 a year for its editor and advanced PDF export. ClipSnap does not export PDF yet, which is the one job where the paid rivals are ahead.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="purple-cta-banner">
+            <span class="cta-pill-white">ClipSnap AI for Chrome</span>
+            <h2 id="final-thoughts">Final Thoughts</h2>
+            <p class="final-thoughts-copy">
+              Ready to capture everything on the page? Install ClipSnap AI from the Chrome Web Store and take your first capture in under a minute. The free built-in method works when you only need one capture, and the extension takes over when you want it in one click, every time.
+            </p>
+            <p class="final-thoughts-copy">
+              A full page screenshot turns a whole page into one image you can keep, share or file away. Start with the method that fits the job, edit the result, and save it in the format you need.
+            </p>
+            <div class="cta-actions">
+              <a
+                class="btn btn-white btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+            <p class="cta-meta">
+              <a class="banner-inline-link" href="/guides/">Back to Screenshot Guides</a>
+              &middot;
+              <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Take a Screenshot on Windows 11: 7 Easy Ways</title>
+  <meta name="description" content="How to take a screenshot on Windows with Win+Shift+S and Win+PrtScn. Step-by-step methods for Windows 11 and 10, plus full-page capture.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/" class="is-active">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guide-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Windows Screenshot Guide</span>
+        </nav>
+
+        <div class="guide-hero-grid">
+          <div class="guide-hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>Windows Screenshot Guide</span>
+            </div>
+
+            <h1 class="guide-hero-title">How to Take a Screenshot on Windows: 7 Quick Methods That Work</h1>
+
+            <p class="hero-description">
+              The fastest way to learn how to take a screenshot on windows is Win+Shift+S: press the keys, drag over the part you want, and the snip lands in your clipboard. Windows 11 and Windows 10 both have this built in, and the Snipping Tool, the Print Screen key, and the Xbox Game Bar cover every other case. This guide shows all seven methods step by step, where each shot goes, and how to fix the two problems people hit most.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="/guides/">
+                <span>All Screenshot Guides</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-hero-media">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">Windows Snipping Tool</span>
+              </div>
+              <figure class="guide-figure guide-figure--hero">
+                <img
+                  src="../assets/windows-snipping-tool.png"
+                  alt="How to take a screenshot on Windows with Win+Shift+S"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-toc-card">
+          <p class="guide-toc-label">Quick jump to built-in methods</p>
+          <ol class="guide-method-list">
+            <li><a class="inline-link" href="#snip-part">Win+Shift+S: snip a part of the screen</a></li>
+            <li><a class="inline-link" href="#save-full">Win+PrtScn: save the whole screen</a></li>
+            <li><a class="inline-link" href="#copy-screen">PrtScn: copy the whole screen</a></li>
+            <li><a class="inline-link" href="#active-window">Alt+PrtScn: copy one window</a></li>
+            <li><a class="inline-link" href="#game-bar">Win+G: capture with Game Bar</a></li>
+          </ol>
+          <p class="guide-intro-lead">
+            Taking screenshots on Windows is a daily habit for students, office workers, and support teams, and every method below works on a Windows 11 PC. All but the Copilot+ extras work on Windows 10 too. You need no extra app for the first six methods, and the seventh is a free Chrome extension for the one job Windows cannot do on its own: a full scrolling page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted guide-article-section">
+      <div class="container">
+        <div class="guide-article-wrap">
+          <article class="guide-card">
+            <h2 id="snip-part">Snip Part of the Screen With Win+Shift+S</h2>
+            <p>
+              This is the method most guides mean when they explain how to take a screenshot on windows. Press Win+Shift+S and the screen dims as a small toolbar appears at the top. Drag a rectangle over the part you want, or pick freeform, window, or full-screen mode from the toolbar.
+            </p>
+            <p>
+              The snip copies to your clipboard at once, and a small notice lets you open it in the Snipping Tool to mark it up. Remember that Win+Shift+S copies to the clipboard and saves no file, so paste it somewhere or it is gone.
+            </p>
+            <ol>
+              <li>Press Win+Shift+S.</li>
+              <li>Drag over the part of the screen you want.</li>
+              <li>Paste the snip with Ctrl+V into Paint, Word, or a chat, or click the notice to open it in Snipping Tool.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/windows-snip-menu.png"
+                alt="Snipping Tool snip menu with rectangular, freeform, window and full-screen modes"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="save-full">Save a Full Screenshot With Win+PrtScn</h2>
+            <p>
+              How to take a screenshot on Windows and save the file is a different question: press Win+PrtScn and the screen flashes once as Windows saves the shot. You can find it in Pictures, then Screenshots, in File Explorer. The file name starts with Screenshot, and Windows adds a number when one already exists. You can set PrtScn to automatically save to OneDrive instead, so the shot backs up the moment you take it.
+            </p>
+            <ol>
+              <li>Press the Windows key and PrtScn together.</li>
+              <li>Watch for the short screen flash.</li>
+              <li>Open File Explorer, then Pictures, then Screenshots, to find the file.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="copy-screen">Copy the Whole Screen With PrtScn</h2>
+            <p>
+              Use the Print Screen key to copy the whole screen. Press PrtScn and paste it somewhere like Paint or Word: the shot sits in the clipboard until you paste it. If all you want is to know how to take a screenshot on windows and paste it into a chat, PrtScn is enough.
+            </p>
+            <p>
+              The screenshot sits in the clipboard. Open Paint, press Ctrl+V to paste it into a blank document, then save it as a graphics file.
+            </p>
+            <ol>
+              <li>Press PrtScn.</li>
+              <li>Open Paint and press Ctrl+V to paste the shot.</li>
+              <li>Save the file as PNG or JPEG.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="active-window">Capture One Window With Alt+PrtScn</h2>
+            <p>
+              Alt+PrtScn copies only the active window, not the whole screen. Click the window first so Windows knows which one you mean, then press Alt+PrtScn. Paste the copy into Paint or a document with Ctrl+V, then save it. Like Win+Shift+S, this method copies to the clipboard and saves no file.
+            </p>
+            <ol>
+              <li>Click the window you want to capture.</li>
+              <li>Press Alt+PrtScn.</li>
+              <li>Paste with Ctrl+V and save the file.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="game-bar">Capture With the Xbox Game Bar (Win+G)</h2>
+            <p>
+              The power of the Game Bar is that it captures without leaving your game or app. Press Win+G to open it, then click the camera icon in the Capture widget. You can also press Win+Alt+PrtScn to take the shot without opening the bar first.
+            </p>
+            <p>
+              Select Capture window from the Game Bar to see your recent shots, or open the widget and press the record button to start a video. Win+Shift+R starts screen recording from anywhere in Windows. Note that Game Bar cannot record the desktop or File Explorer, so use the Snipping Tool video snip for those.
+            </p>
+            <ol>
+              <li>Press Win+G to open Game Bar.</li>
+              <li>Click the camera icon in the Capture widget.</li>
+              <li>Find the shot in Videos, then Captures.</li>
+            </ol>
+            <figure class="guide-figure">
+              <img
+                src="../assets/windows-game-bar.png"
+                alt="Xbox Game Bar Capture widget with the camera and record buttons"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="snipping-tool">Use the Snipping Tool App: Delay, Video and Text</h2>
+            <p>
+              Windows has a dedicated program for screenshots: the Snipping Tool. You can find it from the Start menu, or press Win+Shift+S to jump straight to a snip. Once a snip is open, you can annotate the snip with a pen or highlighter, save it, or share it from the toolbar.
+            </p>
+            <p>
+              The app also holds the extras the keyboard shortcuts skip: a delay timer, video snips, text actions, and on Copilot+ PCs, a Perfect screenshot and a Color picker. You can enlarge, rotate, or crop the image from the toolbar, and print the snip from the menu.
+            </p>
+            <p>
+              Place Snipping Tool on the taskbar by pinning it, so it stays one click away. Snipping Tool can remove the page URL from a snip, so a shared shot shows only the image. Microsoft's own Snipping Tool guide lists every shortcut in one place:
+              <a
+                class="inline-link"
+                href="https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Microsoft Support</a>.
+            </p>
+            <ol>
+              <li>Open Snipping Tool from the Start menu.</li>
+              <li>Pick a mode: rectangular, freeform, window, or full-screen.</li>
+              <li>Drag, mark it up, then save or share it.</li>
+            </ol>
+
+            <h3 id="delay">Delay a Screenshot for a Menu</h3>
+            <p>
+              Use the delay when a menu closes the moment you press a key. Open Snipping Tool, pick a delay of 3 or 10 seconds, then open the menu and wait. The tool captures a snip of a menu after the timer runs out.
+            </p>
+
+            <h3 id="video-snip">Record a Video Snip</h3>
+            <p>
+              Switch the Snipping Tool to video mode and drag over the area to record. The tool can add captions or audio to a video snip in Clipchamp afterwards, so a short how-to clip is ready to share.
+            </p>
+
+            <h3 id="text-actions">Copy Text From a Screenshot With Text Actions</h3>
+            <p>
+              Open any screenshot in Snipping Tool and use Text Actions to copy or redact text. It reads the words in the image on your device, so a receipt or a ticket never leaves your computer. Use the Color picker to grab the exact color of any pixel.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/windows-snipping-tool-app.png"
+                alt="Snipping Tool app with delay, video, and Text Actions tools"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="full-page">Take a Full-Page Screenshot in Your Browser</h2>
+            <p>
+              No built-in method for how to take a screenshot on windows captures a full scrolling page. Every key above stops at the visible screen, so a long article or a full web page needs another tool.
+            </p>
+            <ol>
+              <li>Open the page in Edge and press Ctrl+Shift+S.</li>
+              <li>Pick Capture full page.</li>
+              <li>Save the image Edge makes.</li>
+            </ol>
+            <p>
+              That is how to capture a scrolling screenshot with Microsoft Edge. Using Chrome's Developer Tools, open the Command Menu with Ctrl+Shift+P, type screenshot, and pick Capture full size screenshot. For one-click full pages, try a
+              <a class="inline-link" href="/full-page-screenshot">full page screenshot</a>
+              tool like ClipSnap, covered below.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="shortcuts-table">Windows Screenshot Shortcuts at a Glance</h2>
+            <p>
+              These simple button shortcuts cover every case. Here are the most useful Snipping Tool features and shortcuts in one place, with what each one does and where the shot goes. Dell's guide to the Print Screen key lists the same shortcuts with laptop notes:
+              <a
+                class="inline-link"
+                href="https://www.dell.com/en-us/blog/how-to-take-a-screenshot-on-a-computer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Dell</a>.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Shortcut</th>
+                      <th scope="col">What it does</th>
+                      <th scope="col">Where the shot goes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><kbd class="guide-kbd">Win+Shift+S</kbd></td>
+                      <td>Snip a part of the screen</td>
+                      <td>Clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Win+PrtScn</kbd></td>
+                      <td>Save the whole screen</td>
+                      <td>Pictures &gt; Screenshots</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">PrtScn</kbd></td>
+                      <td>Copy the whole screen</td>
+                      <td>Clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Alt+PrtScn</kbd></td>
+                      <td>Copy the active window</td>
+                      <td>Clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Win+G, then camera icon</kbd></td>
+                      <td>Capture with Game Bar</td>
+                      <td>Videos &gt; Captures</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Win+Alt+PrtScn</kbd></td>
+                      <td>Capture with Game Bar</td>
+                      <td>Videos &gt; Captures</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Win+Shift+R</kbd></td>
+                      <td>Record the screen</td>
+                      <td>Videos &gt; Captures</td>
+                    </tr>
+                    <tr>
+                      <td><kbd class="guide-kbd">Fn+Win+Shift+S</kbd></td>
+                      <td>Snip on a laptop keyboard</td>
+                      <td>Clipboard</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p>
+              Other keyboard shortcuts worth knowing are Win+Alt+PrtScn for Game Bar capture and Win+Shift+R for recording.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="where-saved">Where Your Screenshots Go</h2>
+            <p>
+              Learning how to take a screenshot on windows is only half the job; finding the shot afterwards is the other half. Shots you save go to Pictures, then Screenshots. Shots you copy live in the clipboard until you paste them or copy something else.
+            </p>
+            <p>
+              Press Win+V to open Clipboard History and pick an earlier copy, so a shot you took an hour ago is still there. If OneDrive backup is on, saved shots also appear in your OneDrive Pictures folder.
+            </p>
+            <ol>
+              <li>Open File Explorer.</li>
+              <li>Go to Pictures, then Screenshots, for saved shots.</li>
+              <li>Press Win+V for clipboard shots.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="troubleshooting">Fix It When a Screenshot Does Not Save</h2>
+            <p>
+              The most common complaint about how to take a screenshot on windows is that Win+PrtScn opens a menu instead of saving. The Print Screen key is set to open Snipping Tool, so it opens the app instead of saving the file.
+            </p>
+            <ol>
+              <li>Open Settings, then Accessibility, then Keyboard.</li>
+              <li>Turn off "Use the Print Screen key to open Snipping Tool".</li>
+              <li>Press Win+PrtScn again and check Pictures, then Screenshots.</li>
+            </ol>
+            <p>
+              On a wide setup, Win+Shift+S can catch more than one monitor, so drag carefully and crop the extra screen away in Snipping Tool.
+            </p>
+
+            <h3 id="laptop">How to Take a Screenshot on Windows on an HP or Dell Laptop</h3>
+            <p>
+              Windows 10 users on HP and Dell laptops often find PrtScn shares a key with another function, so press Fn with it: Fn+Win+Shift+S to snip, or Fn+PrtScn to copy the screen. If the key still does nothing, open the Snipping Tool app from the Start menu and snip from there.
+            </p>
+
+            <h3 id="surface">On a Surface Tablet</h3>
+            <p>
+              On Surface tablets, press Volume Up and Power together to take a screenshot. The screen flashes and the shot saves to Pictures, then Screenshots.
+            </p>
+
+            <h3 id="other-devices">On a Mac, iPhone, iPad or Android</h3>
+            <p>
+              You can take a screenshot on any device, but the keys differ. On a Mac, you take a screenshot with Command+Shift+3. Taking screenshots on an iPhone or iPad uses the side button and Volume Up together, and on Android, press Power and Volume Down. If you have a different computer or device, the idea is the same, only the keys change.
+            </p>
+          </article>
+
+          <article class="guide-card guide-card--featured">
+            <h2 id="clipsnap">A Faster Way on Windows: ClipSnap AI</h2>
+            <p>
+              Once you know how to take a screenshot on windows with the built-in tools, ClipSnap adds the parts they miss. Install a third-party screenshot utility from the Chrome Web Store and the whole job gets easier: ClipSnap captures a full scrolling page in one click, something no built-in tool can do. It also gives you a full
+              <a class="inline-link" href="/tools/screenshot-editor.html">screenshot editor</a>
+              with arrows, text, blur and crop.
+            </p>
+            <p>
+              Your screenshots stay in a searchable gallery, so the work of finding them later is gone. Built-in OCR reads the text in any screenshot on your device, and seven AI actions turn it into a summary, tasks, or notes. Everything is free as of December 2026, with no account and no API key.
+            </p>
+            <p>
+              ClipSnap uses Ctrl+Shift+S for a selected area, Ctrl+Shift+V for the visible page, and Ctrl+Shift+F for the full page, so the keys feel familiar from day one. PCMag's list of hidden Windows 11 screenshot features shows the same gap: scrolling captures need a third-party tool:
+              <a
+                class="inline-link"
+                href="https://www.pcmag.com/explainers/7-screenshot-features-windows-11"
+                target="_blank"
+                rel="noopener noreferrer"
+              >PCMag</a>.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/clipsnap-full-page-windows.png"
+                alt="ClipSnap AI capturing a full page on Windows in one click"
+                loading="lazy"
+              >
+            </figure>
+            <div class="guide-cta-inline">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="faq">Frequently Asked Questions</h2>
+            <p>These are the five questions people ask most about screenshots on Windows.</p>
+
+            <div class="guide-faq-list">
+              <div class="guide-faq-card">
+                <h3 id="where-go">Where do screenshots go on Windows?</h3>
+                <p>
+                  Win+PrtScn saves to Pictures, then Screenshots. Win+Shift+S and Alt+PrtScn copy to the clipboard, so paste the shot into Paint or Word to keep it.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="why-menu">Why does Win+PrtScn open the Snipping Tool instead of saving?</h3>
+                <p>
+                  Your key is assigned to Snipping Tool, so it opens the app instead of saving. Go to Settings, open Accessibility, choose Keyboard, and switch off the Print Screen shortcut. After that, Win+PrtScn stores the image in Pictures.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="one-window">How do I take a screenshot of one window?</h3>
+                <p>
+                  Click the window, press Alt+PrtScn, then paste the copy into Paint or a document with Ctrl+V.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="laptop-no-key">How do I take a screenshot on a laptop without a PrtScn key?</h3>
+                <p>
+                  Use Fn+Win+Shift+S, or open the Snipping Tool app from the Start menu. HP and Dell laptops often put PrtScn on a shared key, so hold Fn with it.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="full-page-faq">Can I take a full-page screenshot on Windows?</h3>
+                <p>
+                  Built-in Windows tools cannot capture a scrolling page. Use Edge Web capture, Chrome DevTools, or ClipSnap for a full page.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="purple-cta-banner">
+            <span class="cta-pill-white">ClipSnap AI for Chrome</span>
+            <h2 id="final-thoughts">Final Thoughts</h2>
+            <p class="final-thoughts-copy">
+              Key takeaways: Win+Shift+S for a part, Win+PrtScn to save, Alt+PrtScn for one window, and ClipSnap when you need a full page. More methods live in our
+              <a class="banner-inline-link" href="/guides/">screenshot guides</a>.
+            </p>
+            <p class="final-thoughts-copy">
+              Now you know how to take a screenshot on windows seven ways, from a quick snip to a full scrolling page. Start with Win+Shift+S for everyday captures, use Win+PrtScn when you need the file saved, and add ClipSnap when the built-in tools stop short.
+            </p>
+            <div class="cta-actions">
+              <a
+                class="btn btn-white btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+            <p class="cta-meta">
+              <a class="banner-inline-link" href="/guides/">Back to Screenshot Guides</a>
+              &middot;
+              <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

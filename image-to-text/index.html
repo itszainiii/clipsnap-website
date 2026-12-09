@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to Text: Copy Text from Screenshots and Photos Free</title>
+  <meta name="description" content="Image to text with ClipSnap AI: capture a screenshot, read its text with offline OCR, and copy it in one click. Free, no account, no key, nothing uploaded.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="../assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="../assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/#clipsnap-features">Features</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="/#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="/#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="/#faq" class="mobile-nav-link">FAQ</a>
+        <a href="/guides/" class="mobile-nav-link">Guides</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="guide-hero section">
+      <div class="container">
+        <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Image to Text</span>
+        </nav>
+
+        <div class="guide-hero-grid">
+          <div class="guide-hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>Offline OCR &amp; Web Tool</span>
+            </div>
+
+            <h1 class="guide-hero-title">Image to Text: Turn Any Screenshot Into Editable Text</h1>
+
+            <p class="hero-description">
+              Image to text turns the words locked inside a picture into text you can edit, search and copy. ClipSnap AI does it two ways: the Chrome extension captures a screenshot and reads its text with offline OCR, and the free tool on this site converts any image you upload, paste or drop. Both are free, need no account and no API key, and neither uploads your image anywhere.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+              <a class="btn btn-secondary btn-lg" href="/tools/image-to-text.html">
+                <span>Open Free Image to Text Tool</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="guide-hero-media">
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">ClipSnap AI Offline OCR</span>
+              </div>
+              <figure class="guide-figure guide-figure--hero">
+                <img
+                  src="../assets/07-ocr-enhancement.png"
+                  alt="ClipSnap AI offline OCR and image text extraction panel"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-toc-card">
+          <p class="guide-toc-label">Quick overview</p>
+          <p class="guide-intro-lead">
+            The fastest way is the extension: capture, read, copy. The three steps below take under a minute, and the same result is free on the web with no install.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted guide-article-section">
+      <div class="container">
+        <div class="guide-article-wrap">
+          <article class="guide-card">
+            <h2 id="what-it-means">What Image to Text Means</h2>
+            <p>
+              Optical character recognition, or OCR, is the software that finds letter shapes in a picture and maps them to characters. An image to text converter is the tool that does this job: a photo of a receipt, a screenshot of an error message, a scan of a book page, all of them hold text you cannot select, and the converter turns that text into characters you can edit, search and copy.
+            </p>
+            <p>
+              The result is plain text, not a picture of text. The information in the picture becomes searchable text. This conversion from picture to text is what OCR does.
+            </p>
+            <p>
+              That job is different from AI image captioning. The vision models in the Hugging Face directory describe what a picture shows, in sentences a person might write. OCR does not describe the picture at all: it reads the words printed in it, character by character.
+            </p>
+            <p>
+              If you need the exact words from a screenshot, you need OCR, not a caption. Some tools call this AI-based extraction, or AI-powered OCR, but the engine doing the work is OCR, not a chatbot.
+            </p>
+
+            <h3 id="how-ocr-reads">How OCR Reads a Picture</h3>
+            <p>
+              OCR works in four stages: the image is cleaned up, the text regions are found, each letter shape is recognised, and the result is checked against a dictionary. Clear, high-contrast printed text sails through all four stages. Blur, skew, low contrast and decorative fonts make each stage harder, which is why the same tool can be near perfect on a receipt and useless on a blurry whiteboard photo.
+            </p>
+
+            <h3 id="ocr-not-captioning">OCR Is Not Image Captioning</h3>
+            <p>
+              The confusion comes from the shared name. On Hugging Face, image-to-text is a model category for developers, with 2,675 models listed, and it means a model that looks at a picture and writes about it. A converter for everyday use means the opposite job: it looks at a picture and types out the words printed in it. This page is about the second job, and every comparison below is with converters, not with captioning models.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="three-steps">Turn a Screenshot Into Text in Three Steps</h2>
+            <p>
+              The extension path is the fastest way to do image to text, because there is nothing to upload: the capture already lives in your browser.
+            </p>
+            <ol>
+              <li>
+                Step 1: capture it. Click the ClipSnap icon and pick a selected area, the visible page, or the
+                <a class="inline-link" href="/full-page-screenshot">full page screenshot</a>,
+                or press Ctrl+Shift+S, Ctrl+Shift+V or Ctrl+Shift+F.
+              </li>
+              <li>
+                Step 2: read it. The capture opens in the editor, where OCR extracts the text from the image. The text appears in a panel for reading and editing before you copy it.
+              </li>
+              <li>
+                Step 3: copy it. Copy the text to the clipboard or download it as a plain text file, then paste it anywhere.
+              </li>
+            </ol>
+            <p>
+              Image to text with ClipSnap needs no upload at all, because the capture already lives in your browser. The extension reads the text on your device, and the result stays yours until you choose to share it. One-click conversion is the whole point: capture, read, copy, done.
+            </p>
+            <figure class="guide-figure">
+              <img
+                src="../assets/03-editor-light-ai.png"
+                alt="ClipSnap AI built-in screenshot editor and workspace"
+                loading="lazy"
+              >
+            </figure>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="web-tool">Use the Free Tool on This Site</h2>
+            <p>
+              If you do not want to install anything, the free image to text tool on this site does the same job in the browser. Open the tool at
+              <a class="inline-link" href="/tools/image-to-text.html">Image to Text online tool</a>,
+              upload a picture, paste one from the clipboard, or drag and drop it onto the page. The text appears in an editable box, with a live word count, and you can copy it or download it as a .txt file.
+            </p>
+            <p>
+              The tool runs Tesseract.js, an open-source OCR engine, entirely in your browser. That matters for two reasons: nothing is uploaded, so the picture never leaves your device, and there is no account, no API key and no credits to buy. Multi-language support is built in, and five languages are available: English, Spanish, French, German and Portuguese. Pick the language that matches the picture before you run it, because the wrong language is the most common reason for bad results.
+            </p>
+            <p>
+              If the capture needs cropping or arrows first, the
+              <a class="inline-link" href="/tools/screenshot-editor.html">free screenshot editor</a>
+              on this site handles that before you run OCR on the result.
+            </p>
+
+            <figure class="guide-figure">
+              <img
+                src="../assets/tool-image-to-text-preview.png"
+                alt="Free online Image to Text OCR tool running locally in the browser"
+                loading="lazy"
+              >
+            </figure>
+
+            <h3 id="what-free-means">What Free Means Here</h3>
+            <p>
+              Free on this page means what it says: no hidden costs, no trial, no daily quota, no watermark and no character limit on the tool itself. Compare that with the converters at the top of the search results: imagetotext.cc promises 50 images at once in its title, but the free tier allows only 5, and imagetotext.info and imagetotext.io both run paid tiers and logins behind the same free claim. The extension is free in the same way: it asks for no account and no API key, and the capture, the OCR and the AI actions cost nothing.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="ocr-accuracy">How Accurate Is OCR, Really</h2>
+            <p>
+              No image to text tool is 100% accurate, and any page that promises 100% or 99% accuracy is selling you a number, not a measurement. imagetotext.info claims 100% accuracy twice on its page. imgOCR claims 99% accuracy, and 85 to 90% on handwriting, tested in November 2026, with no method, no sample size and no test images. Klippa promises 99% too. Accuracy depends on the picture, the font, the layout and the language, so a single percentage cannot describe it.
+            </p>
+            <p>
+              Clear, high-contrast printed text works best. A sharp screenshot of a document, a clean receipt or a slide with dark text on a white background comes out nearly perfect. Accuracy falls fast when image quality drops: blur, low resolution, skew, low contrast, decorative fonts and complex multi-column layouts. Handwriting is the hardest case of all: general OCR is unreliable on it, and only specialised tools like Transkribus, built for historical handwriting, do it well.
+            </p>
+            <p>
+              Always proofread the image to text result. Names, numbers and dates are the parts most likely to come out wrong, and they are the parts that matter most. A quick read through before you paste the text into a document saves more time than retyping the whole thing.
+            </p>
+
+            <h3 id="what-hurts-accuracy">What Hurts Accuracy Most</h3>
+            <ul>
+              <li>Blur and low resolution, the main cause of OCR errors on screenshots.</li>
+              <li>Skew and low contrast, which break the letter shapes the engine looks for.</li>
+              <li>Decorative and handwritten text, which no dictionary check can rescue.</li>
+              <li>Multi-column layouts, which the engine can read across instead of down.</li>
+              <li>Mathematical syntax and equations, which need a specialist tool.</li>
+              <li>The wrong language selected, which turns good text into nonsense.</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="local-privacy">Your Image Never Leaves Your Device</h2>
+            <p>
+              The ClipSnap image to text tool and the extension both run OCR on your device. Tesseract.js runs in the browser, so the picture is processed where it sits and never sent to a server. The extension offline OCR works the same way: the capture is read on your machine, and nothing leaves it unless you choose an AI action. Your data remains on your device, and the work stays secure there.
+            </p>
+            <p>
+              That is a real difference on privacy from the converters at the top of the results. imagetotext.info claims no data is transmitted or stored, while the same site offers history, login and a Pro plan, which only work if uploads reach a server. imagetotext.io and imagetotext.cc make the same kind of promise next to the same kind of login and paid upgrade pages. imgOCR claims end-to-end encryption for uploads, which for a web tool is almost certainly TLS in transit, not end-to-end encryption. The Play Store app at rank 5 discloses the opposite: it shares photos and files, and the data cannot be deleted.
+            </p>
+            <p>
+              Transkribus is the honest exception on hosting: it says plainly that images are processed on its servers in Europe. That is a fair trade for handwriting recognition, but it is still an upload. ClipSnap asks for no such trade, because the work happens in your browser.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="formats-in-out">Formats In and Out, Including PDF</h2>
+            <p>
+              The image to text tool takes the formats people actually have: PNG, JPG and WebP, plus any screenshot the extension captures. The result is plain text, which you can copy to the clipboard or download as a .txt file. Plain text goes anywhere: a document, an email, a chat window, a note app. OCR preserves the words, not the formatting, so bold, tables and layout do not survive the trip.
+            </p>
+            <p>
+              PDF needs a word of its own, because no page in the top 12 states it clearly. ClipSnap does not take a direct PDF upload. To read a PDF page, screenshot the page with ClipSnap, or export the page to JPG or PNG first, then run OCR on the image. imgOCR is the only rival page honest about the same limit, and it gives the same advice.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Input</th>
+                      <th scope="col">What happens</th>
+                      <th scope="col">Output</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>PNG</strong></td>
+                      <td>Best input: lossless, sharp letter edges</td>
+                      <td>Plain text, .txt or clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>JPG</strong></td>
+                      <td>Fine for photos of documents; heavy compression blurs edges</td>
+                      <td>Plain text, .txt or clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>WebP</strong></td>
+                      <td>Small files, modern browsers</td>
+                      <td>Plain text, .txt or clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Screenshot</strong></td>
+                      <td>Captured by the extension, read on your device</td>
+                      <td>Plain text, .txt or clipboard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>PDF</strong></td>
+                      <td>No direct upload: screenshot the page or export it to JPG or PNG first</td>
+                      <td>Plain text, .txt or clipboard</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3 id="best-format">Which Format Works Best</h3>
+            <p>
+              PNG is the best input for text, because it is lossless and keeps sharp edges. JPG is fine for photos of documents, but heavy compression blurs letter edges and hurts accuracy. WebP sits between the two. Whatever the format, a bigger, sharper image beats a small, compressed one.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="everyday-uses">Where Turning Pictures Into Text Helps Every Day</h2>
+            <p>
+              The most common image to text job is notes from screenshots. A lecture slide, a chat message, a recipe, a settings screen: capture it, read the text, and paste it into your notes instead of typing it out. Students do this with class notes, researchers with papers, and professionals with meeting slides. The applications are ordinary ones, and the personal productivity gain adds up across a week.
+            </p>
+            <ul>
+              <li>Receipts and invoices, turned into expense records without retyping.</li>
+              <li>Whiteboards and lecture slides, turned into notes you can search later.</li>
+              <li>Scanned documents and book pages, digitizing them into editable, searchable text.</li>
+              <li>Text from videos, games and error messages you cannot select with the mouse.</li>
+              <li>Accessibility: text you can read aloud, enlarge, or paste into a reader.</li>
+              <li>Data entry, analysis and digitization, where a pile of paper becomes a spreadsheet.</li>
+              <li>Content creators repurpose a screenshot into a post, a caption or a script.</li>
+            </ul>
+
+            <h3 id="who-uses-most">Who Uses It Most</h3>
+            <p>
+              Students use it for educational purposes: slides and handouts become study notes. Professionals and office workers turn receipts and invoices into expense records. Content creators turn screenshots into social media posts and captions, and repurpose them for new formats.
+            </p>
+            <p>
+              Researchers and academics turn scanned pages into searchable text. Developers and designers turn error messages and mockups into tickets and specs.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="vs-manual-typing">Converting Pictures vs Typing Them Out by Hand</h2>
+            <p>
+              Typing out a screenshot takes minutes and introduces typos. Image to text takes seconds and copies the words exactly as printed, when the image is clear. imgOCR frames the same comparison on its page, with a table of manual typing against its tool, and the gap is the whole point of the tool: the machine does the boring part, and you spend your time checking the result instead of producing it.
+            </p>
+            <p>
+              Manual typing still wins in two cases: handwriting, where OCR guesses, and very short text, where typing three words is faster than opening a tool. For anything longer than a sentence, OCR is the faster route, and the proofread takes less time than the typing it replaces.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="comparison">ClipSnap vs Other OCR Tools</h2>
+            <p>
+              Only one image to text page in the top 12 has a real comparison table, and none of the extension rivals has one. The table below compares ClipSnap with the upload-based converters and with Copy Text from Picture, the Chrome Web Store rival, on the features and lines that matter: cost, account, upload against local, languages, batch, and PDF handling.
+            </p>
+
+            <div class="compare-card guide-table-card">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tool</th>
+                      <th scope="col">Cost</th>
+                      <th scope="col">Account</th>
+                      <th scope="col">Upload or local</th>
+                      <th scope="col">Languages</th>
+                      <th scope="col">Batch</th>
+                      <th scope="col">PDF</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ClipSnap AI</strong></td>
+                      <td>Free</td>
+                      <td>No</td>
+                      <td>Local, nothing uploaded</td>
+                      <td>5: English, Spanish, French, German, Portuguese</td>
+                      <td>One image at a time</td>
+                      <td>Screenshot the page, then OCR</td>
+                    </tr>
+                    <tr>
+                      <td><strong>imagetotext.info, .io, .cc</strong></td>
+                      <td>Free with Pro tiers</td>
+                      <td>Login for Pro</td>
+                      <td>Upload to a server</td>
+                      <td>20+ claimed</td>
+                      <td>5 free at once (.cc)</td>
+                      <td>Image files only</td>
+                    </tr>
+                    <tr>
+                      <td><strong>imgOCR</strong></td>
+                      <td>Free with quota</td>
+                      <td>No login</td>
+                      <td>Upload to a server</td>
+                      <td>Multiple</td>
+                      <td>3-image batch</td>
+                      <td>No direct upload</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Copy Text from Picture</strong></td>
+                      <td>Free</td>
+                      <td>No</td>
+                      <td>Extension, on device</td>
+                      <td>52</td>
+                      <td>Multi-capture, history</td>
+                      <td>Not stated</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Klippa / Doxis</strong></td>
+                      <td>Enterprise, sales-gated</td>
+                      <td>Yes</td>
+                      <td>Upload to a server</td>
+                      <td>100+ claimed</td>
+                      <td>Bulk</td>
+                      <td>Yes, document OCR</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Transkribus</strong></td>
+                      <td>50 free credits a month</td>
+                      <td>Yes</td>
+                      <td>Upload to a server</td>
+                      <td>100+</td>
+                      <td>Hundreds of pages</td>
+                      <td>Yes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3 id="rival-extension">The Rival Extension</h3>
+            <p>
+              Copy Text from Picture is the closest direct rival: a Chrome extension that does the same job, with 4.9 stars from 413 ratings and 90,000 users on the Chrome Web Store, and 52 languages. ClipSnap edge is the workflow around the OCR: full-page capture built in, so there is nothing to upload, a free online tool with no install, and 100% local processing.
+            </p>
+          </article>
+
+          <article class="guide-card guide-card--featured">
+            <h2 id="troubleshooting">When the Text Comes Out Wrong</h2>
+            <p>
+              Most bad image to text results have one of five causes, and each has a fix. Work through them in order before you blame the tool. The challenges below are the same ones every converter faces, and the considerations are simple: a sharper image, the right language, the right layout.
+            </p>
+
+            <h3 id="blurry-images">Blurry or Low-Resolution Images</h3>
+            <p>
+              Recapture at a higher resolution, or zoom in before you capture so the text is bigger in the image. A blurry original cannot be fixed by the tool: imagetotext.io and imagetotext.cc both claim to read blurry and low-resolution images easily, and that claim is the main overstatement on their pages.
+            </p>
+
+            <h3 id="wrong-language">Wrong Language Selected</h3>
+            <p>
+              Switch the OCR language to match the picture. The tool offers English, Spanish, French, German and Portuguese, and the wrong one turns good text into nonsense.
+            </p>
+
+            <h3 id="handwriting">Handwriting</h3>
+            <p>
+              Expect errors, and retype short notes by hand. For long handwritten documents, use a handwriting-specialised tool like Transkribus instead of a general converter.
+            </p>
+
+            <h3 id="text-cutoff">Text Cut Off or Jumbled</h3>
+            <p>
+              Capture a tighter region around the text you need, and watch out for multi-column layouts, which OCR can read across instead of down. Splitting a two-column page into two captures fixes most jumbled output.
+            </p>
+
+            <h3 id="no-text-found">No Text Found</h3>
+            <p>
+              Check the contrast and the rotation, and check that the image actually holds printed text. A photo of a blank wall, a logo, or a picture with no words in it has nothing for OCR to read.
+            </p>
+
+            <figure class="guide-figure">
+              <img
+                src="../assets/09-gallery.png"
+                alt="ClipSnap AI local-first gallery keeping captured screenshots organized"
+                loading="lazy"
+              >
+            </figure>
+            <div class="guide-cta-inline">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <h2 id="faq">Frequently Asked Questions (FAQ)</h2>
+            <p>These are the questions people ask most about image to text. Any question not covered here can be answered from the guides linked above.</p>
+
+            <div class="guide-faq-list">
+              <div class="guide-faq-card">
+                <h3 id="faq-free">Is it free to turn an image into text with ClipSnap?</h3>
+                <p>
+                  Yes. Both the extension OCR and the free tool on this site cost nothing, with no paid plan, no Pro tier and no trial that ends. There is no account to create and no API key to paste.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-uploaded">Is my image uploaded anywhere?</h3>
+                <p>
+                  No. The extension reads the capture on your device, and the web tool runs Tesseract.js in your browser, so the picture never leaves your machine. Nothing is uploaded unless you choose an AI action, and only the text or image you send is processed.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-formats">Which image formats work?</h3>
+                <p>
+                  PNG, JPG and WebP all work, plus any screenshot the extension captures. PNG gives the sharpest result of the three.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-handwriting">Can it read handwriting?</h3>
+                <p>
+                  Only poorly. General OCR is unreliable on handwriting, and ClipSnap does not claim otherwise. For short notes, retype them by hand; for long handwritten documents, use a handwriting-specialised tool like Transkribus.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-pdf">Can it convert a PDF?</h3>
+                <p>
+                  Not directly. ClipSnap does not take a PDF upload, so screenshot the PDF page with the extension, or export the page to JPG or PNG first, then run OCR on the image.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-accuracy">How accurate is OCR?</h3>
+                <p>
+                  Image to text accuracy depends on the picture. Clear, high-contrast printed text comes out nearly perfect, while blur, low resolution, skew and handwriting pull accuracy down fast. No honest tool promises a fixed percentage, so always proofread names, numbers and dates before you use the result.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-languages">Which languages are supported?</h3>
+                <p>
+                  Five: English, Spanish, French, German and Portuguese. Set it to the language printed in the image, because a mismatch garbles the output.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-how-screenshot">How do I turn a screenshot into text?</h3>
+                <p>
+                  Capture the screenshot with ClipSnap, open it in the editor, and run OCR on it. The text appears in a panel you can edit, then copy to the clipboard or download as a plain text file. The three steps above walk through it in order.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-wrong">What do I do if the text comes out wrong?</h3>
+                <p>
+                  Work through the five causes in the troubleshooting section: blurry image, wrong language, handwriting, a cut-off or jumbled layout, or no printed text in the picture at all. Recapturing sharper and tighter fixes most bad results.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-columns">Why is the text jumbled on multi-column pages?</h3>
+                <p>
+                  OCR can read across columns instead of down them, so the lines from two columns get mixed together. Capture each column on its own, and the reading order comes out right.
+                </p>
+              </div>
+
+              <div class="guide-faq-card">
+                <h3 id="faq-offline">Does it work offline?</h3>
+                <p>
+                  The extension OCR works offline, because it runs on your device. The web tool runs in your browser once the page has loaded, so it works offline too after the first visit, as long as the page and the language data are cached.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="purple-cta-banner">
+            <span class="cta-pill-white">ClipSnap AI for Chrome</span>
+            <h2 id="final-thoughts">Final Thoughts</h2>
+            <p class="final-thoughts-copy">
+              The fastest way to turn a picture into words is the one with nothing to upload: capture it with ClipSnap, read it on your device, and copy the text. The free tool on this site does the same job with no install at all, and the
+              <a class="banner-inline-link" href="/guides/">screenshot guides</a>
+              cover Windows, Mac and Chromebook in detail.
+            </p>
+            <p class="final-thoughts-copy">
+              Start with the clearest image you have, pick the right language, and proofread the result before you paste it. Image to text saves the typing, and the minute you spend checking saves the mistakes.
+            </p>
+            <div class="cta-actions">
+              <a
+                class="btn btn-white btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+            </div>
+            <p class="cta-meta">
+              <a class="banner-inline-link" href="/tools/image-to-text.html">Open Web OCR Tool</a>
+              &middot;
+              <a class="banner-inline-link" href="/guides/">Back to Screenshot Guides</a>
+              &middot;
+              <a class="banner-inline-link" href="/">Back to ClipSnap AI Home</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-icon-wrap">
+            <img
+              src="../assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

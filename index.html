@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot Extension for Chrome: Capture, Edit, Organize</title>
+  <meta name="description" content="Screenshot extension for Chrome that captures full pages, edits, organizes and reads text with offline OCR. Free, no account, no key.">
+  <meta name="theme-color" content="#f5f4ff">
+  <link rel="icon" type="image/png" href="assets/clipsnap-icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('clipsnap-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-lavender"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-wave"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="ClipSnap AI home">
+        <span class="brand-icon-wrap">
+          <img
+            src="assets/clipsnap-icon-128.png"
+            alt="ClipSnap AI logo"
+            width="38"
+            height="38"
+            class="brand-icon"
+          >
+        </span>
+        <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#top" class="is-active">Home</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="#clipsnap-features">Features</a>
+        <a href="#comparison">Compare</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-primary btn-sm nav-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+            <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+            <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+          </svg>
+          <span>Add to Chrome, It is Free</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#top" class="mobile-nav-link">Home</a>
+        <a href="/tools/" class="mobile-nav-link">Free Tools</a>
+        <a href="#clipsnap-features" class="mobile-nav-link">Features</a>
+        <a href="#comparison" class="mobile-nav-link">Compare</a>
+        <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a
+          class="btn btn-primary mobile-install-btn"
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome, It is Free
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge-teal">
+              <span class="teal-dot" aria-hidden="true"></span>
+              <span>AI Screenshot Extension, 100% Free</span>
+            </div>
+
+            <h1 class="hero-title">
+              Screenshot Extension for Chrome That
+              <span class="accent-purple underline-soft">Captures, Edits and Understands</span>
+            </h1>
+
+            <div class="hero-lead-stack">
+              <p class="hero-description">
+                A screenshot extension adds one-click capture to Chrome: it saves a selected area, the visible page, or the whole scrolling page as an image, without opening another app. ClipSnap AI is a free Chrome tool that does that job and more: it edits the capture, files it in a searchable gallery, reads its text with offline OCR, and turns it into summaries, tasks and notes with AI. It needs no account and no API key, and it keeps your captures on your device.
+              </p>
+              <p class="hero-description">
+                You can add ClipSnap AI to Chrome free from the
+                <a
+                  class="inline-link"
+                  href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Chrome Web Store</a>
+                and take your first capture in under a minute. No sign-up form waits for you, no key needs pasting, and the extension stays out of your way until you press its icon or a shortcut. The rest of this page shows what it captures, how the editor and gallery work, and how it compares with the tools most people already know.
+              </p>
+            </div>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3.5"></circle>
+                  <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                  <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                  <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+                </svg>
+                <span>Add to Chrome, It is Free</span>
+              </a>
+
+              <a class="btn btn-secondary btn-lg" href="/tools/screenshot-editor.html">
+                <span>Edit a screenshot</span>
+              </a>
+            </div>
+
+            <div class="hero-dropzone" id="hero-dropzone" tabindex="0" role="region" aria-label="Edit a screenshot dropzone">
+              <input type="file" id="hero-file-input" accept="image/*" hidden>
+              <div class="hero-dropzone-text">
+                <strong>Edit a screenshot in your browser</strong>
+                <span>Drop an image here, paste with Ctrl+V, or upload to open the free local editor.</span>
+              </div>
+              <div class="hero-dropzone-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="hero-upload-btn">Upload or Paste Image</button>
+              </div>
+            </div>
+
+            <ul class="hero-check-strip" aria-label="Free guarantees">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>100% Free</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>No Account</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>No API Key</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>No Paywall</span>
+              </li>
+            </ul>
+
+            <dl class="hero-facts" aria-label="Chrome Web Store facts">
+              <div class="fact-item">
+                <dt>Status</dt>
+                <dd>Live on Chrome Web Store</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Version</dt>
+                <dd>2.3.1</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Size</dt>
+                <dd>5.87 MB</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Offered by</dt>
+                <dd>Zainii</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-stage">
+            <div class="hero-spark" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="browser-mockup">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-pill-label">Full Page &amp; Area Capture</span>
+              </div>
+              <button
+                type="button"
+                class="shot-btn shot-btn--browser"
+                data-lightbox-index="1"
+                aria-label="Inspect full page and area capture screenshot in lightbox"
+              >
+                <img
+                  src="assets/02-area-select.png"
+                  alt="ClipSnap screenshot extension capturing a full page in Chrome"
+                >
+                <span class="zoom-chip" aria-hidden="true">Expand</span>
+              </button>
+            </div>
+
+            <div class="quick-capture-float">
+              <div class="float-icon-badge" aria-hidden="true">
+                <img src="assets/clipsnap-icon-128.png" alt="" width="28" height="28">
+              </div>
+              <div class="float-card-head">
+                <span class="teal-badge-sm">One-Click Popup</span>
+              </div>
+              <button
+                type="button"
+                class="shot-btn shot-btn--popup"
+                data-lightbox-index="0"
+                aria-label="Inspect quick capture popup screenshot in lightbox"
+              >
+                <img
+                  src="assets/01-quick-capture-popup.png"
+                  alt="ClipSnap AI quick capture popup showing Select Area, Visible Page, and Full Page"
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-toolbar-strip">
+          <div class="toolbar-item">
+            <span class="strip-icon strip-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"></path><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg>
+            </span>
+            <strong>Capture Screenshots</strong>
+            <span>Select area, visible page, or full page</span>
+          </div>
+
+          <div class="toolbar-item">
+            <span class="strip-icon strip-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            </span>
+            <strong>Edit &amp; Annotate</strong>
+            <span>Add arrows, shapes, text, blur, and pixelate</span>
+          </div>
+
+          <div class="toolbar-item">
+            <span class="strip-icon strip-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"></path></svg>
+            </span>
+            <strong>AI Actions</strong>
+            <span>Explain, summarize, tasks, links, notes</span>
+          </div>
+
+          <div class="toolbar-item">
+            <span class="strip-icon strip-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"></path></svg>
+            </span>
+            <strong>Offline OCR</strong>
+            <span>Turn English screenshots into text</span>
+          </div>
+
+          <div class="toolbar-item">
+            <span class="strip-icon strip-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+            </span>
+            <strong>Export Cleanly</strong>
+            <span>Save as PNG, JPEG, or WebP</span>
+          </div>
+
+          <div class="toolbar-item">
+            <span class="strip-icon strip-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </span>
+            <strong>Searchable Gallery</strong>
+            <span>Folders, tags, favorites, and trash</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="free-tools">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow eyebrow--teal">Browser tools, no install required</span>
+          <h2 class="section-title">Free tools</h2>
+          <p class="section-subtitle">
+            Run quick screenshot tasks right inside your browser with zero upload to any server.
+          </p>
+        </div>
+
+        <div class="tools-grid" data-reveal>
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Live now</span>
+            <h3>Screenshot Editor</h3>
+            <p>
+              Crop, draw arrows, lines, shapes, text, and pencil marks, or hide sensitive areas with blur, pixelate, and solid redact. Export PNG, JPEG, or WebP.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/tools/screenshot-editor.html">
+                <span>Open Screenshot Editor</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Live now</span>
+            <h3>Image to Text (OCR)</h3>
+            <p>
+              Upload, paste with Ctrl+V, or drop a screenshot to extract text locally in your browser. Copy text or download as a .txt file.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/tools/image-to-text.html">
+                <span>Open Image to Text</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Live now</span>
+            <h3>Image Cropper</h3>
+            <p>
+              Crop freely or use 1:1, 4:3, 16:9, and 3:2 ratios, rotate, flip, zoom, and export PNG, JPEG, or WebP locally.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/tools/image-cropper.html">
+                <span>Open Image Cropper</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card hub-guide-card--featured">
+            <span class="eyebrow eyebrow--teal">Live now</span>
+            <h3>Screen Capture</h3>
+            <p>
+              Share any screen, window, or tab in your browser, grab a crisp still frame, and download PNG or JPEG with zero server uploads.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-primary btn-sm" href="/tools/screen-capture.html">
+                <span>Open Screen Capture</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="hub-guide-card">
+            <span class="eyebrow">Tools hub</span>
+            <h3>All Free Tools</h3>
+            <p>
+              Browse the ClipSnap AI tools hub for the live Screenshot Editor, Image to Text, Image Cropper, and Screen Capture tools.
+            </p>
+            <div class="hub-card-actions">
+              <a class="btn btn-secondary btn-sm" href="/tools/">
+                <span>Visit Free Tools Hub</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow eyebrow--teal">How Chrome capture works</span>
+          <h2 class="section-title" id="what-it-does">
+            What a Screenshot Extension Actually Does
+          </h2>
+        </div>
+
+        <div class="article-prose article-prose--center" data-reveal>
+          <p>
+            A full screen capture grabs only what fits on your monitor, while a full page capture scrolls and stitches the whole page into one image. That is the difference most people miss when they pick a tool: full screen means visible only, full page means everything, including the parts below the fold. In Chrome, this kind of add-on is also called a plugin, and it lives in the toolbar until you need it.
+          </p>
+          <p>
+            The best way to judge one is to check four things: capture, editor, gallery and price. Capture decides what you can save, the editor decides what you can change, the gallery decides whether you can find it again, and the price decides whether the good parts stay free. Most tools in the Store do the first job well and charge for the rest.
+          </p>
+        </div>
+
+        <div class="four-pillars-grid" data-reveal>
+          <div class="pillar-card">
+            <span class="strip-icon strip-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="2"></rect></svg>
+            </span>
+            <strong class="pillar-card-title">Capture</strong>
+            <p>Decides what you can save: selected area, visible page, or stitched full page.</p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="strip-icon strip-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </span>
+            <strong class="pillar-card-title">Editor</strong>
+            <p>Decides what you can change: arrows, text, highlights, blur, crop, and resize.</p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="strip-icon strip-icon--teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </span>
+            <strong class="pillar-card-title">Gallery</strong>
+            <p>Decides whether you can find captures again via folders, tags, and search.</p>
+          </div>
+
+          <div class="pillar-card">
+            <span class="strip-icon strip-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </span>
+            <strong class="pillar-card-title">Price</strong>
+            <p>Decides whether the good parts stay free without accounts or paywalls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">All-in-one free workflow</span>
+          <h2 class="section-title" id="clipsnap-features">
+            Capture, Edit, Organize and Understand
+          </h2>
+          <p class="section-subtitle">
+            Screenshot extension buyers usually ask one question first: what do I actually get for free? With ClipSnap AI, the answer is the whole workflow: capture, edit, organize, read and understand, all in one free extension. The sections below walk through each part with the real product screens.
+          </p>
+        </div>
+
+        <div class="workflow-blocks">
+          <article class="workflow-block" data-reveal>
+            <div class="workflow-block-copy">
+              <span class="eyebrow eyebrow--teal">01 &bull; Capture Modes</span>
+              <h3 id="capture">Capture a Selected Area, the Visible Page or the Full Page</h3>
+              <p>
+                Press Ctrl+Shift+S for a selected area, Ctrl+Shift+V for the visible page, or Ctrl+Shift+F for the full page, and the capture lands in the editor in seconds. Long pages scroll and stitch cleanly, including pages with lazy images that load as you scroll. You can also right-click any page and capture from the menu, or copy the result straight to the clipboard.
+              </p>
+              <div class="shortcut-pills" aria-label="Capture keyboard shortcuts">
+                <span class="shortcut-pill"><kbd>Ctrl+Shift+S</kbd> Selected area</span>
+                <span class="shortcut-pill"><kbd>Ctrl+Shift+V</kbd> Visible page</span>
+                <span class="shortcut-pill"><kbd>Ctrl+Shift+F</kbd> Full page</span>
+              </div>
+            </div>
+
+            <div class="workflow-block-media">
+              <div class="workflow-media-pair">
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="0" aria-label="Inspect quick capture popup screenshot">
+                  <img src="assets/01-quick-capture-popup.png" alt="ClipSnap AI quick capture popup showing Select Area, Visible Page, and Full Page" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="1" aria-label="Inspect area selection screenshot">
+                  <img src="assets/02-area-select.png" alt="ClipSnap AI area selection with Copy, Edit, OCR, and Save bar" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="workflow-block workflow-block--reverse" data-reveal>
+            <div class="workflow-block-copy">
+              <span class="eyebrow">02 &bull; Built-in Image Editor</span>
+              <h3 id="edit">Edit With Arrows, Text, Blur and More</h3>
+              <p>
+                The editor gives you arrows, lines, rectangles, circles, a pencil, highlights and text, plus blur and pixelate for anything private. Crop and resize shape the image, and undo and redo forgive mistakes. If you want to see the editor on a
+                <a class="inline-link" href="#capture">full page screenshot</a>,
+                the capture guide walks through it step by step.
+              </p>
+              <div class="editor-tool-chips">
+                <span class="tool-chip">Arrows &amp; Lines</span>
+                <span class="tool-chip">Rectangles &amp; Circles</span>
+                <span class="tool-chip">Pencil &amp; Highlights</span>
+                <span class="tool-chip">Text</span>
+                <span class="tool-chip">Blur &amp; Pixelate</span>
+                <span class="tool-chip">Crop &amp; Resize</span>
+              </div>
+            </div>
+
+            <div class="workflow-block-media">
+              <div class="workflow-media-pair">
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="2" aria-label="Inspect built-in editor screenshot">
+                  <img src="assets/03-editor-light-ai.png" alt="ClipSnap AI light editor with annotation tools and AI panel" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="5" aria-label="Inspect resize dialog screenshot">
+                  <img src="assets/06-resize-dialog.png" alt="ClipSnap AI resize image dialog" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="workflow-block" data-reveal>
+            <div class="workflow-block-copy">
+              <span class="eyebrow eyebrow--teal">03 &bull; Searchable Device Gallery</span>
+              <h3 id="gallery">Find Every Capture Again in the Gallery</h3>
+              <p>
+                A screenshot extension is only useful if you can find the capture again, so every shot goes into a searchable gallery on your device. Folders, tags and favorites keep work apart from personal shots, and search finds a capture by name or tag weeks later. Deleted shots sit in the trash until you restore or remove them for good.
+              </p>
+              <div class="format-pills">
+                <span class="format-pill">Folders</span>
+                <span class="format-pill">Tags</span>
+                <span class="format-pill">Favorites</span>
+                <span class="format-pill format-pill--teal">Search &amp; Trash</span>
+              </div>
+            </div>
+
+            <div class="workflow-block-media">
+              <div class="laptop-frame">
+                <div class="laptop-screen">
+                  <div class="laptop-screen-head">
+                    <span>Gallery &amp; Folders</span>
+                    <span class="teal-badge-sm">On your device</span>
+                  </div>
+                  <div class="laptop-shots-pair">
+                    <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="8" aria-label="Inspect ClipSnap gallery with folders, tags and favorites">
+                      <img src="assets/09-gallery.png" alt="ClipSnap gallery with folders, tags and favorites" loading="lazy">
+                    </button>
+                    <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="9" aria-label="Inspect gallery folders and tags view">
+                      <img src="assets/10-gallery-good-ideas.png" alt="ClipSnap AI gallery organizer with folders and tags" loading="lazy">
+                    </button>
+                  </div>
+                </div>
+                <div class="laptop-base" aria-hidden="true"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="workflow-block workflow-block--reverse" data-reveal>
+            <div class="workflow-block-copy">
+              <span class="eyebrow eyebrow--teal">04 &bull; Local Text Extraction</span>
+              <h3 id="ocr">Read the Text With Offline OCR</h3>
+              <p>
+                Built-in OCR reads the text in any screenshot in English, and it runs offline on your device, so the image never leaves your computer for this step. That makes it safe for receipts, tickets and documents with personal details. You can then
+                <a class="inline-link" href="#ocr">turn images into text</a>
+                on the OCR page, copy the result, or send it to an AI action.
+              </p>
+              <div class="format-pills">
+                <span class="format-pill format-pill--teal">Offline English OCR</span>
+                <span class="format-pill">On-device processing</span>
+              </div>
+            </div>
+
+            <div class="workflow-block-media">
+              <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="6" aria-label="Inspect offline OCR screenshot">
+                <img src="assets/07-ocr-enhancement.png" alt="ClipSnap AI OCR enhancement and image analysis panel" loading="lazy">
+                <span class="zoom-chip" aria-hidden="true">Expand</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="workflow-block" data-reveal>
+            <div class="workflow-block-copy">
+              <span class="eyebrow">05 &bull; 7 AI Actions, No API Key</span>
+              <h3 id="ai-actions">Turn Captures Into Notes, Tasks and Summaries With AI</h3>
+              <p>
+                One click of AI turns a capture into an explanation, a summary, a task list, extracted links or structured notes, and it can translate the text into another language. The AI also enhances OCR results when the original read is rough. No API key is needed, and only the text or image you send is processed through the ClipSnap AI service.
+              </p>
+              <ul class="ai-actions-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Explain the screenshot in plain words</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Summarize it into a short brief</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Extract a task list from it</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Pull out links it contains</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Translate the text it holds</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Enhance the OCR read when it is rough</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Create structured notes from it</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="workflow-block-media">
+              <div class="workflow-media-pair">
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="3" aria-label="Inspect AI Explain screenshot">
+                  <img src="assets/04-explain-screenshot.png" alt="ClipSnap AI Explain Screenshot panel with image overview" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="4" aria-label="Inspect AI Insight panel screenshot">
+                  <img src="assets/05-editor-light-ai-insight.png" alt="ClipSnap AI light editor with AI insight panel" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="workflow-block workflow-block--reverse" data-reveal>
+            <div class="workflow-block-copy">
+              <span class="eyebrow">06 &bull; One-Click Export</span>
+              <h3 id="export">Export as PNG, JPEG or WebP</h3>
+              <p>
+                Export takes one click, and you can save as PNG, JPEG or WebP, copy the image, or share it straight from the editor. The files stay on your device, and nothing is uploaded just by capturing or opening a shot. Students, researchers, SEO workers and support teams use these exports for reports, tickets and client work.
+              </p>
+              <div class="format-pills" aria-label="Export formats">
+                <span class="format-pill">PNG</span>
+                <span class="format-pill">JPEG</span>
+                <span class="format-pill">WebP</span>
+                <span class="format-pill format-pill--teal">Copy or Share</span>
+              </div>
+            </div>
+
+            <div class="workflow-block-media">
+              <div class="workflow-media-pair">
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="7" aria-label="Inspect export format screenshot">
+                  <img src="assets/08-export-format.png" alt="ClipSnap AI export format dropdown showing PNG, JPEG, and WebP" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+                <button type="button" class="shot-btn shot-btn--contain" data-lightbox-index="2" aria-label="Inspect ClipSnap editor with arrows, text and blur tools">
+                  <img src="assets/03-editor-light-ai.png" alt="ClipSnap editor with arrows, text and blur tools" loading="lazy">
+                  <span class="zoom-chip" aria-hidden="true">Expand</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="showcase-subblock" id="screenshots" data-reveal>
+          <div class="showcase-subhead">
+            <span class="eyebrow eyebrow--teal">All 10 real product screens</span>
+            <p class="showcase-subhead-title">Inspect every screen inside <span class="accent-purple">ClipSnap AI.</span></p>
+            <p class="section-subtitle">
+              Use the tabs or click any thumbnail below to switch views, or click the preview frame to open the lightbox.
+            </p>
+          </div>
+
+          <div class="showcase-shell">
+            <div class="showcase-tabs" role="tablist" aria-label="ClipSnap AI screenshot views">
+              <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" aria-controls="showcase-panel" data-slide="0">01. Quick Capture</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="1">02. Area Select</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="2">03. Light Editor</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="3">04. AI Explain</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="4">05. AI Insight</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="5">06. Resize Dialog</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="6">07. Offline OCR</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="7">08. Export Format</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="8">09. Gallery</button>
+              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="showcase-panel" data-slide="9">10. Folders &amp; Tags</button>
+            </div>
+
+            <div class="showcase-stage" id="showcase-panel" role="tabpanel">
+              <button
+                type="button"
+                class="shot-btn shot-btn--showcase"
+                id="showcase-main-trigger"
+                data-lightbox-index="0"
+                aria-label="Open current screenshot in lightbox"
+              >
+                <img
+                  src="assets/01-quick-capture-popup.png"
+                  alt="ClipSnap AI quick capture popup showing Select Area, Visible Page, and Full Page options"
+                  id="showcase-main-img"
+                >
+                <span class="zoom-chip" aria-hidden="true">Open Lightbox</span>
+              </button>
+
+              <div class="showcase-caption-bar">
+                <div>
+                  <p class="showcase-item-title" id="showcase-title">Quick capture popup</p>
+                  <p id="showcase-caption">
+                    Choose Select Area, Visible Page, or Full Page in one click.
+                  </p>
+                </div>
+                <div class="showcase-controls">
+                  <button type="button" class="icon-btn" id="showcase-prev" aria-label="Previous screenshot">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </button>
+                  <span class="slide-counter" id="showcase-counter">1 / 10</span>
+                  <button type="button" class="icon-btn" id="showcase-next" aria-label="Next screenshot">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="thumb-grid" aria-label="All 10 product screenshots">
+              <button type="button" class="thumb-card is-active" data-slide="0">
+                <div class="thumb-img-wrap">
+                  <img src="assets/01-quick-capture-popup.png" alt="Quick capture popup with Select Area, Visible Page, and Full Page" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>01. Quick Capture</strong> Select Area, Visible Page, Full Page</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="1">
+                <div class="thumb-img-wrap">
+                  <img src="assets/02-area-select.png" alt="Area selection with Copy, Edit, OCR, and Save bar" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>02. Area Select</strong> Copy, Edit, OCR, and Save action bar</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="2">
+                <div class="thumb-img-wrap">
+                  <img src="assets/03-editor-light-ai.png" alt="Light editor with annotation tools and AI panel" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>03. Light Editor</strong> Annotation tools and AI panel</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="3">
+                <div class="thumb-img-wrap">
+                  <img src="assets/04-explain-screenshot.png" alt="AI Explain Screenshot panel with image overview" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>04. AI Explain</strong> Image overview powered by Gemini</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="4">
+                <div class="thumb-img-wrap">
+                  <img src="assets/05-editor-light-ai-insight.png" alt="Light editor with AI insight panel" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>05. AI Insight</strong> Summaries, tasks, links, and notes</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="5">
+                <div class="thumb-img-wrap">
+                  <img src="assets/06-resize-dialog.png" alt="Resize image dialog inside the editor" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>06. Resize Dialog</strong> Resize image width and height</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="6">
+                <div class="thumb-img-wrap">
+                  <img src="assets/07-ocr-enhancement.png" alt="OCR Enhancement and image analysis panel" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>07. Offline OCR</strong> English OCR and image analysis</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="7">
+                <div class="thumb-img-wrap">
+                  <img src="assets/08-export-format.png" alt="Export format dropdown showing PNG, JPEG, and WebP" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>08. Export Format</strong> PNG, JPEG, and WebP options</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="8">
+                <div class="thumb-img-wrap">
+                  <img src="assets/09-gallery.png" alt="Gallery with captures, Good ideas well kept" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>09. Gallery</strong> Good ideas well kept, local-first</span>
+              </button>
+
+              <button type="button" class="thumb-card" data-slide="9">
+                <div class="thumb-img-wrap">
+                  <img src="assets/10-gallery-good-ideas.png" alt="Gallery with folders and tags" loading="lazy">
+                </div>
+                <span class="thumb-caption"><strong>10. Folders &amp; Tags</strong> Organize captures and search</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">Side-by-side comparison</span>
+          <h2 class="section-title" id="comparison">
+            ClipSnap AI Compared With GoFullPage, FireShot and Awesome Screenshot
+          </h2>
+          <p class="section-subtitle">
+            Here is the comparison at a glance. Every screenshot extension in this table captures a page, but only some help after the capture, and the price column shows where free really ends. The options below show where each tool stands, and the table uses Store figures as of December 2026. If you are still deciding how to choose, weigh the editor and the gallery first, because capture alone is nearly the same everywhere.
+          </p>
+        </div>
+
+        <div class="compare-card" data-reveal>
+          <div class="compare-table-wrap">
+            <table class="compare-table compare-table--wide">
+              <thead>
+                <tr>
+                  <th scope="col">Extension</th>
+                  <th scope="col">Full page</th>
+                  <th scope="col">Editor</th>
+                  <th scope="col">Gallery</th>
+                  <th scope="col">OCR</th>
+                  <th scope="col">AI help</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Users</th>
+                  <th scope="col">Rating</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-clipsnap">
+                  <th scope="row"><span class="th-brand">ClipSnap AI</span></th>
+                  <td><span class="status-yes">Yes</span></td>
+                  <td><span class="status-yes">Free, full editor</span></td>
+                  <td><span class="status-yes">Searchable, on device</span></td>
+                  <td><span class="status-yes">Offline, English</span></td>
+                  <td><span class="status-yes">7 actions, no key</span></td>
+                  <td><span class="status-yes">Free</span></td>
+                  <td>New listing</td>
+                  <td>No ratings yet</td>
+                </tr>
+                <tr>
+                  <th scope="row">GoFullPage</th>
+                  <td>Yes</td>
+                  <td><span class="status-paid">Premium only</span></td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td><span class="status-paid">Free, Premium $12 a year</span></td>
+                  <td>11M</td>
+                  <td>4.9, 85,200 ratings</td>
+                </tr>
+                <tr>
+                  <th scope="row">FireShot</th>
+                  <td>Yes</td>
+                  <td><span class="status-paid">Pro, paid</span></td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td><span class="status-paid">Free, Pro paid</span></td>
+                  <td>3M</td>
+                  <td>4.9, 53,120 ratings</td>
+                </tr>
+                <tr>
+                  <th scope="row">Awesome Screenshot</th>
+                  <td>Yes</td>
+                  <td><span class="status-neutral">Free and Pro</span></td>
+                  <td>Cloud library</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td><span class="status-paid">Free, Pro paid</span></td>
+                  <td>3M+</td>
+                  <td>4.6, 18,489 reviews</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note">
+            Store figures as of December 2026. Check Chrome Web Store listings for the latest user counts and ratings.
+          </p>
+        </div>
+
+        <div class="comparison-prose" data-reveal>
+          <p>
+            <a
+              class="inline-link"
+              href="https://chromewebstore.google.com/detail/gofullpage-full-page-scre/fdpohaocaechififmbbbbbknoalclacl?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GoFullPage</a>
+            vs FireShot is the comparison most roundups make, and both are strong tools in their own lane: GoFullPage for simple full page capture at scale, FireShot for capture plus PDF since 2010. The roundup compared 8 tools in detail, and the quick picks from those roundups agree on one point: capture is table stakes now, and the editor decides the winner. GoFullPage is the one with press logos, as seen in TechRadar and PC Mag, and you can see what people are saying in its 85,200 Store ratings.
+          </p>
+          <p>
+            What every extension shares is one-click capture; the differences sit in the editor, the gallery and the price. GoFullPage lists a GFP Free tier for capture, and its Go Premium plan costs $12 a year for the editor. SelectorsHub promises everything a screenshot needs at a glance, with one extension for the whole screenshot job, including bug reports with console logs. SelectorsHub is available across all major browsers, and its protect and export flow adds the page URL and a timestamp to the image and blurs personal details automatically.
+          </p>
+          <p>
+            SelectorsHub is built to mark up and report bugs. SlimSnap frames screenshots as captures your agent can read, made for AI agents to use as input. SelectorsHub even documents an offline install: download the ZIP file, extract the archive, open Chrome's extensions page, turn on developer mode, load the unpacked extension, then pin it and start capturing. If you prefer to watch, hit play on its walkthrough video.
+          </p>
+          <p>
+            Other names you will meet in roundups include Lightshot, Screenshot Tool, Screenshot Master, Screenshot YouTube, Screenshot and Screen Recorder, Screenshot X, Chrome Capture, Scrolling Screenshot Tool, Markup Hero, Capture Full Page, Nimbus Screenshot, Awesome Screen Recorder and Screenshot, CocoShot, SlimSnap, SelectorsHub, Jam.dev, Hoverify, Web Highlights, ScreenshotOne, ExtForge and Chrome DevTools, and the honorable mentions in these roundups include Screenshot Master and Markup Hero.
+            <a
+              class="inline-link"
+              href="https://www.awesomescreenshot.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Awesome Screenshot</a>
+            takes the other route: a 2-in-1 recorder and capture tool with Trello, Slack, Asana and Jira integrations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow">Simple workflow</span>
+          <h2 class="section-title" id="how-it-works">
+            How to Install ClipSnap AI and Take Your First Screenshot
+          </h2>
+          <p class="section-subtitle">
+            Once the screenshot extension is installed, the workflow is short. Three clicks and done: install, capture, save. Related guides show each capture mode step by step, and the
+            <a class="inline-link" href="/guides/">screenshot guides</a>
+            cover Windows, Mac and Chromebook in detail.
+          </p>
+        </div>
+
+        <ol class="steps-grid steps-grid--four">
+          <li class="step-card" data-reveal>
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-pill">Install</span>
+            </div>
+            <p>
+              Open the Chrome Web Store listing for this screenshot extension and click Add to Chrome.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal data-reveal-delay="60">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-pill">Pin</span>
+            </div>
+            <p>
+              Pin the ClipSnap AI icon to the toolbar so it stays within reach.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal data-reveal-delay="120">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-pill">Capture</span>
+            </div>
+            <p>
+              Press Ctrl+Shift+F for a full page, Ctrl+Shift+V for the visible page, or Ctrl+Shift+S for a selected area.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal data-reveal-delay="180">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <span class="step-pill">Save</span>
+            </div>
+            <p>
+              Edit the capture if you need to, then save it as PNG, JPEG or WebP, or copy it to the clipboard.
+            </p>
+          </li>
+        </ol>
+
+        <div class="how-cta-row" data-reveal>
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+              <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+              <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+            </svg>
+            <span>Add to Chrome, It is Free</span>
+          </a>
+        </div>
+
+        <div class="guides-callout-card" data-reveal>
+          <div class="guides-callout-copy">
+            <span class="eyebrow eyebrow--teal">Step-by-step help</span>
+            <h3>Screenshot guides</h3>
+            <p>
+              Browse step-by-step guides for built-in Windows, Mac, and Chromebook shortcuts, plus one-click full-page capture and feature guides.
+            </p>
+          </div>
+          <a class="btn btn-secondary btn-lg" href="/guides/">
+            <span>Screenshot guides</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="free-paid-card" data-reveal>
+          <div class="section-header">
+            <span class="eyebrow eyebrow--teal">Zero paywall, zero tracking</span>
+            <h2 class="section-title" id="free-vs-paid">
+              Free vs Paid: What Free Really Means
+            </h2>
+          </div>
+
+          <div class="article-prose">
+            <p>
+              Free versus paid is the first filter most people use, and ClipSnap AI passes it in the simplest way: there is no paid plan, no Pro tier and no trial that ends. A free screenshot extension earns trust by asking for nothing, and that is the whole model here: no account, no key, no upload, no ads. The overview and details on the Store page confirm it, and the Store's extension metadata lists ClipSnap AI at version 2.3.1, updated December 6, 2026.
+            </p>
+            <p>
+              Privacy is the point where ClipSnap AI pulls ahead of tools that upload every capture to a server. Capturing alone means no data collection at all, and the developer declares on the Store page that your data is not sold to third parties. The privacy policy says the same in plain words: only the text or image you send to an AI action is processed, and nothing else leaves your device.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container faq-container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="eyebrow eyebrow--teal">FAQ &amp; Support</span>
+          <h2 class="section-title" id="faq">Frequently Asked Questions (FAQ)</h2>
+          <p class="section-subtitle">
+            These FAQs cover the questions people ask most about ClipSnap AI and its free plan.
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <div class="faq-item">
+            <h3 id="is-it-free" class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>Is ClipSnap AI really free?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>
+                Yes. ClipSnap AI is a free screenshot extension, and there is no paid plan, no Pro tier and no trial that ends. Every feature on this page, capture, editor, gallery, OCR and AI, is free from the first install.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 id="account-or-key" class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>Do I need an account or an API key?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>
+                No. ClipSnap AI asks for neither, and you can install it and capture within a minute of adding it to Chrome. Your captures stay in local storage on your device, and no sign-up form ever appears.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 id="other-browsers" class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>Does ClipSnap AI work on browsers other than Chrome?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>
+                ClipSnap AI is built for Chrome and listed on the Chrome Web Store, so other Chromium browsers that accept Chrome extensions can run it too. GoFullPage, by contrast, ships official versions for Edge and Firefox as well. A Firefox-only build of ClipSnap AI does not exist yet.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 id="pdf-export" class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                <span>Can I export a screenshot as a PDF?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>
+                Not yet. ClipSnap AI exports PNG, JPEG and WebP, and PDF export is a known gap that the feature list does not cover. GoFullPage exports PDF today, so use it for that one job until ClipSnap AI adds it.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 id="where-screenshots-go" class="faq-heading">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+                <span>Where do my screenshots go?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>
+                They stay on your device in local storage, inside the extension's own gallery. Only the text or image you choose to send to an AI action is processed through the ClipSnap AI service, and capturing or opening a shot uploads nothing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="purple-cta-banner" data-reveal>
+          <span class="cta-pill-white">Ready in one click</span>
+          <h2 id="final-thoughts">Final Thoughts</h2>
+          <p class="final-thoughts-copy">
+            No other tool in this comparison gives you the editor, the gallery, the OCR and the AI together without asking for money. ClipSnap AI does the whole job, capture, edit, organize, read and understand, and charges nothing for any of it. That combination is what makes it worth trying first, before you pay for an editor somewhere else.
+          </p>
+          <p class="final-thoughts-copy">
+            If you want one free tool that captures, edits, organizes and understands, this screenshot extension is ready to install from the Chrome Web Store today.
+          </p>
+          <div class="cta-actions">
+            <a
+              class="btn btn-white btn-lg"
+              href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3.5"></circle>
+                <line x1="12" y1="8.5" x2="20.2" y2="8.5"></line>
+                <line x1="8.97" y1="13.75" x2="4.85" y2="6.6"></line>
+                <line x1="15.03" y1="13.75" x2="10.91" y2="20.9"></line>
+              </svg>
+              <span>Add to Chrome, It is Free</span>
+            </a>
+          </div>
+          <p class="cta-meta">Live on Chrome Web Store, v2.3.1, 5.87 MB, offered by Zainii.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-icon-wrap">
+            <img
+              src="assets/clipsnap-icon-128.png"
+              alt="ClipSnap AI logo"
+              width="32"
+              height="32"
+              class="brand-icon"
+            >
+          </span>
+          <span class="brand-text">ClipSnap <span class="brand-ai">AI</span></span>
+        </a>
+        <p class="footer-tagline">Capture. Copy. Organize. Instantly. Offered by Zainii, v2.3.1, 5.87 MB.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="/tools/">Free Tools</a>
+        <a href="/tools/screenshot-editor.html">Screenshot Editor</a>
+        <a href="/tools/image-to-text.html">Image to Text</a>
+        <a href="/tools/image-cropper.html">Image Cropper</a>
+        <a href="/tools/screen-capture.html">Screen Capture</a>
+        <a href="/guides/">Screenshot Guides</a>
+        <a href="/full-page-screenshot">Full Page Screenshot</a>
+        <a href="/image-to-text">Image to Text Guide</a>
+        <a href="/add-text-to-image">Add Text to Image</a>
+        <a href="/best-free-screen-capture-software">Best Free Screen Capture</a>
+        <a
+          href="https://chromewebstore.google.com/detail/clipsnap-ai-full-page-scr/fhaacpbpnnjkepabnfildodjnjmnfehi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+        <a
+          href="https://docs.google.com/document/d/1DiHv7ETdhbLUrWLg4WY_hO7X9Y1MEcJCbSwWTf-9KCU/edit?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <p class="lightbox-title" id="lightbox-title">Screenshot Preview</p>
+          <p id="lightbox-caption"></p>
+        </div>
+        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close lightbox">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-body">
+        <button type="button" class="icon-btn lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous screenshot">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="lightbox-img-wrap">
+          <img src="assets/01-quick-capture-popup.png" alt="ClipSnap AI screenshot preview" id="lightbox-img">
+        </div>
+
+        <button type="button" class="icon-btn lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next screenshot">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-footer">
+        <span class="slide-counter" id="lightbox-counter">1 / 10</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
