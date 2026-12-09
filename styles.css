@@ -453,14 +453,14 @@ button {
 
 /* Hero Section (Ref 01 Inspired) */
 .hero {
-  padding: 28px 0 56px;
+  padding: 4px 0 44px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
-  gap: 40px;
+  gap: 48px;
 }
 
 .hero-badge-teal {
@@ -487,10 +487,10 @@ button {
 }
 
 .hero-title {
-  font-size: clamp(1.9rem, 3.6vw, 3.05rem);
+  font-size: clamp(1.95rem, 4.4vw, 3.6rem);
   font-weight: 800;
   line-height: 1.08;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .underline-soft {
