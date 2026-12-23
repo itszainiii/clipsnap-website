@@ -186,7 +186,7 @@
         updateDownloadButtons(true);
         setStatus("Sample frame ready (" + w + " x " + h + " px). Click Download PNG or Download JPEG.");
       };
-      img.src = "../assets/03-editor-light-ai.png";
+      img.src = "../assets/03-editor-light-ai.webp";
     }
 
     function downloadCanvas(format) {

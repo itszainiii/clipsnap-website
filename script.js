@@ -3,61 +3,61 @@
 
   var SCREENSHOTS = [
     {
-      src: "assets/01-quick-capture-popup.png",
+      src: "assets/01-quick-capture-popup.webp",
       title: "Quick capture popup",
       caption: "Choose Select Area, Visible Page, or Full Page in one click.",
       alt: "ClipSnap AI quick capture popup showing Select Area, Visible Page, and Full Page options"
     },
     {
-      src: "assets/02-area-select.png",
+      src: "assets/02-area-select.webp",
       title: "Area selection and action bar",
       caption: "Select any region on screen, then copy, edit, run OCR, or save right away.",
       alt: "ClipSnap AI area selection with Copy, Edit, OCR, and Save action bar"
     },
     {
-      src: "assets/03-editor-light-ai.png",
+      src: "assets/03-editor-light-ai.webp",
       title: "Built-in light editor and AI panel",
       caption: "Annotate with arrows, shapes, text, blur, and pixelate beside the Gemini AI panel.",
       alt: "ClipSnap AI light editor with annotation tools and AI panel"
     },
     {
-      src: "assets/04-explain-screenshot.png",
+      src: "assets/04-explain-screenshot.webp",
       title: "AI Explain Screenshot",
       caption: "Get an instant image overview powered by Google Gemini through the ClipSnap service, no key needed.",
       alt: "ClipSnap AI Explain Screenshot panel with image overview"
     },
     {
-      src: "assets/05-editor-light-ai-insight.png",
+      src: "assets/05-editor-light-ai-insight.webp",
       title: "AI insight workspace",
       caption: "Summarize key points, extract tasks, pull links, translate text, enhance clarity, and write notes.",
       alt: "ClipSnap AI light editor with AI insight panel"
     },
     {
-      src: "assets/06-resize-dialog.png",
+      src: "assets/06-resize-dialog.webp",
       title: "Resize image dialog",
       caption: "Set exact pixel width and height inside the built-in editor before saving or sharing.",
       alt: "ClipSnap AI resize image dialog inside the editor"
     },
     {
-      src: "assets/07-ocr-enhancement.png",
+      src: "assets/07-ocr-enhancement.webp",
       title: "Offline English OCR and analysis",
       caption: "Turn screenshots into copyable text right on your device with offline English OCR.",
       alt: "ClipSnap AI OCR enhancement and image analysis panel"
     },
     {
-      src: "assets/08-export-format.png",
+      src: "assets/08-export-format.webp",
       title: "Export PNG, JPEG, or WebP",
       caption: "Pick PNG, JPEG, or WebP from the export dropdown and save directly to your device.",
       alt: "ClipSnap AI export format dropdown showing PNG, JPEG, and WebP options"
     },
     {
-      src: "assets/09-gallery.png",
+      src: "assets/09-gallery.webp",
       title: "Local-first screenshot gallery",
       caption: "Keep good ideas well kept in your browser gallery with search and favorites.",
       alt: "ClipSnap AI gallery with captures, Good ideas well kept"
     },
     {
-      src: "assets/10-gallery-good-ideas.png",
+      src: "assets/10-gallery-good-ideas.webp",
       title: "Gallery folders and tags",
       caption: "Group captures into folders and apply tags so every screenshot stays easy to find.",
       alt: "ClipSnap AI gallery organizer with folders and tags"
